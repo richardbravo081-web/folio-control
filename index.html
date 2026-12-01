@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#050b1f"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Folio Control Disciplinario</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+/* Concepto: consola táctica 3D. Panel inclinable sobre rejilla en perspectiva; el papel del folio es el único elemento claro. */
+:root{
+  --bg:#040812; --bg2:#08122a; --panel:#0b1630; --panel2:#101f42; --line:#1f3a6e;
+  --cy:#19e3ff; --vi:#8b5cf6; --am:#ffb020; --rd:#ff4d6d; --gn:#2be39a;
+  --tx:#e6f0ff; --mut:#8aa3cc;
+  --f-d:"Orbitron","Segoe UI",system-ui,sans-serif; --f-b:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--tx);font:500 17px/1.35 var(--f-b);overflow-x:hidden;
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:0 40px}
+/* fondo 3D */
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(900px 500px at 15% -10%,#14307a55,transparent),radial-gradient(800px 500px at 95% 10%,#5b2bd455,transparent),var(--bg)}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-30%;height:80%;
+  background-image:linear-gradient(var(--cy) 1px,transparent 1px),linear-gradient(90deg,var(--cy) 1px,transparent 1px);
+  background-size:70px 70px;opacity:.16;transform:perspective(500px) rotateX(68deg);transform-origin:50% 100%;
+  animation:fl 6s linear infinite;mask-image:linear-gradient(to top,#000 30%,transparent)}
+@keyframes fl{to{background-position:0 70px}}
+main,header.top{position:relative;z-index:1;max-width:1500px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-d);letter-spacing:.06em;margin:0;text-transform:uppercase}
+/* barra superior */
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0}
+.brand{display:flex;align-items:center;gap:14px;margin-right:auto;cursor:pointer}
+.cube{width:34px;height:34px;position:relative;transform-style:preserve-3d;animation:rot 9s linear infinite;margin:6px 10px 6px 6px}
+.cube i{position:absolute;inset:0;border:2px solid var(--cy);background:#19e3ff14;box-shadow:0 0 12px #19e3ff66 inset}
+.cube i:nth-child(1){transform:translateZ(17px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(17px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(17px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(17px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(17px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(17px)}
+@keyframes rot{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.brand b{font-family:var(--f-d);font-size:15px;letter-spacing:.14em;display:block}
+.brand small{color:var(--mut);letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+/* botones con relieve */
+.btn{background:linear-gradient(180deg,#16306a,#0e2150);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;
+  letter-spacing:.08em;text-transform:uppercase;font-weight:700;font-size:14px;box-shadow:0 4px 0 #061029,0 8px 18px #00000066;transition:transform .12s,box-shadow .12s,border-color .12s}
+.btn:hover{border-color:var(--cy);transform:translateY(-2px);box-shadow:0 6px 0 #061029,0 12px 22px #00000077,0 0 16px #19e3ff44}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #061029}
+.btn.pri{background:linear-gradient(180deg,#22e6ff,#1380ff);color:#02101f;border-color:#7ff1ff;box-shadow:0 4px 0 #0a3f8a,0 8px 22px #19e3ff55}
+.btn.pri:hover{box-shadow:0 6px 0 #0a3f8a,0 12px 28px #19e3ff88}
+.btn.danger{border-color:#7a2a44;color:#ff9fb3}
+.btn.sm{padding:5px 10px;font-size:12px;box-shadow:0 3px 0 #061029}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+/* paneles 3D */
+.tilt{transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;
+  box-shadow:0 18px 40px #000000aa,0 0 0 1px #ffffff08 inset,0 1px 0 #ffffff14 inset;position:relative}
+.card::before,.card::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--cy);opacity:.8}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:16px 0 0 0}
+.card::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 16px 0}
+.card h3{font-size:14px;color:var(--cy);margin-bottom:10px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card .z{transform:translateZ(18px)}
+.muted{color:var(--mut)}
+/* inicio */
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:24px 0 10px}
+.hero h1{font-size:clamp(26px,4.6vw,50px);line-height:1.05;text-shadow:0 0 28px #19e3ff66}
+.hero h1 span{color:var(--cy)}
+.hero p{max-width:560px;color:var(--mut);font-size:19px}
+.folios{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;margin-top:22px}
+.fc .nm{font-family:var(--f-d);font-size:15px;letter-spacing:.05em;margin:4px 0 8px;word-break:break-word}
+.tag{display:inline-block;font-size:12px;letter-spacing:.14em;padding:2px 8px;border-radius:99px;border:1px solid var(--vi);color:#c9b6ff;text-transform:uppercase}
+.tag.ej{border-color:var(--am);color:var(--am)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* vista folio */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 16px}
+.bar h2{font-size:18px;margin-right:auto}
+.work{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:22px;align-items:start}
+.left{display:grid;gap:18px}
+.seg{display:none;gap:0;margin-bottom:14px}
+.seg button{flex:1;border-radius:0}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:16px}
+.kv dt{color:var(--mut);font-size:13px;letter-spacing:.1em;text-transform:uppercase;align-self:center}
+.kv dd{margin:0;font-weight:700;word-break:break-word}
+.notes{display:grid;gap:8px;max-height:46vh;overflow:auto;padding-right:4px;margin:8px 0 12px}
+.nrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#0a1a3c;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.nrow .no{font-family:var(--f-d);font-size:13px;color:#02101f;background:var(--cy);border-radius:6px;padding:3px 7px}
+.nrow .t{font-size:15px;line-height:1.15;min-width:0}
+.nrow .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nrow .t small{color:var(--mut)}
+.warn{color:var(--am)}
+.pages{display:grid;gap:26px;justify-items:center;min-width:0}
+.pgwrap{width:100%;min-width:0}
+.pglabel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px;color:var(--mut);font-size:15px}
+.pglabel span:first-child{margin-right:auto;font-family:var(--f-d);letter-spacing:.1em;font-size:12px}
+.sheet{max-width:816px;margin:0 auto;position:relative;overflow:hidden;border-radius:4px;box-shadow:0 24px 50px #000000cc,0 0 0 1px #ffffff22,0 0 40px #19e3ff22}
+.sheet .paper{transform-origin:0 0;position:absolute;left:0;top:0}
+/* papel (también se usa en el Word) */
+.paper{width:816px;height:1248px;background:#fff;color:#000;font:13px/1.25 Arial,Helvetica,sans-serif;padding:60px 48px 50px 52px}
+.paper .cls{text-align:center;font-weight:700;font-size:13px;margin:0 0 10px}
+.paper .cls.b{margin:12px 0 0}
+.paper table{border-collapse:collapse;width:100%;table-layout:fixed}
+.paper td,.paper th{border:1px solid #000;padding:2px 4px;vertical-align:top;font-weight:400}
+.paper .tt{border:1px solid #000;text-align:center;font-weight:700;font-size:17px;padding:14px 0;margin-bottom:14px}
+.paper .idt{text-align:center;font-weight:700;font-size:12px;margin:0 0 2px}
+.paper .lb{font-size:10.5px;font-weight:700}
+.paper .vl{font-size:15px;font-weight:400;text-align:center;min-height:26px;display:block}
+.paper .vl.nm{font-weight:700}
+.paper .iv{font-size:12px;font-weight:400}
+.paper td.en{vertical-align:bottom;padding-bottom:36px}
+.paper .sec{text-align:center;font-weight:700;font-size:12px}
+.paper .h2{font-size:10.5px;font-weight:700;text-align:center}
+.paper td.nb{border-top:0;border-bottom:0;text-align:center;font-size:13px}
+.paper td.tx{border-top:0;border-bottom:0;padding:2px 5px 4px}
+.paper td.last{border-bottom:1px solid #000}
+.paper p{margin:0 0 5px;text-align:justify}
+.paper p.c{text-align:center;font-weight:700;margin:10px 0 6px}
+.paper .sig{text-align:center;margin:30px 0 14px}
+.paper .sig .who{font-size:12.5px;min-height:15px}
+.paper .sig .line{width:62%;border-top:1px solid #000;margin:0 auto}
+.paper .sig .cargo{font-size:12.5px}
+.paper .ph{background:#ffe27a;font-weight:700}
+.paper .cap{font-size:9.5px;text-align:center;color:#000}
+/* modales */
+.ov{position:fixed;inset:0;z-index:50;background:#020611dd;backdrop-filter:blur(5px);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 14px 30px;perspective:1400px}
+.modal{width:min(760px,100%);animation:pop .28s cubic-bezier(.2,.9,.3,1.2);margin-top:3vh}
+.modal.wide{width:min(980px,100%)}
+@keyframes pop{from{opacity:0;transform:rotateX(18deg) translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.modal .card{padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.fld{display:grid;gap:4px;min-width:0}
+.fld label{font-size:12px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+input,textarea,select{background:#050e24;border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;min-width:0}
+input:focus,textarea:focus,select:focus{border-color:var(--cy);box-shadow:0 0 0 3px #19e3ff2a}
+textarea{resize:vertical;line-height:1.35}
+.up{text-transform:uppercase}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#0a1a3c;border-radius:99px;padding:5px 12px;cursor:pointer;font-size:15px}
+.chip:hover{border-color:var(--cy)}.chip.on{background:var(--cy);color:#02101f;border-color:var(--cy);font-weight:700}
+.chip .tx{margin-left:6px;padding:0 6px;border-radius:50%;color:#ff9fb3;font-size:13px;cursor:pointer}
+.chip .tx:hover{background:var(--rd);color:#fff}
+.grp{font-family:var(--f-d);font-size:11px;letter-spacing:.16em;color:var(--vi);margin:12px 0 6px;text-transform:uppercase}
+.ptitle{font-weight:700}
+.box{border:1px dashed var(--am);background:#ffb02012;border-radius:10px;padding:10px;margin-top:10px}
+.box h4{margin:0 0 8px;font-size:13px;letter-spacing:.12em;color:var(--am);text-transform:uppercase}
+.sigbox{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;background:#07122c}
+.sigbox h4{margin:0 0 8px;font-size:13px;letter-spacing:.12em;color:var(--cy);text-transform:uppercase}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+.list{display:grid;gap:8px}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#0a1a3c;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.item .t{min-width:0}.item .t b{display:block}.item .t small{color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.datebox{position:relative}
+.dbtn{width:100%;text-align:left;text-transform:none;letter-spacing:.02em;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.cal{position:absolute;z-index:20;top:calc(100% + 8px);left:0;width:min(330px,calc(100vw - 48px));background:linear-gradient(160deg,#122552,#0a1636);border:1px solid var(--cy);border-radius:14px;padding:12px;box-shadow:0 20px 50px #000c,0 0 26px #19e3ff44;animation:pop .2s ease-out}
+.cal .ch{display:grid;grid-template-columns:34px 1fr 92px 34px;gap:6px;align-items:center;margin-bottom:10px}
+.cal .ch select{padding:6px 8px;font-size:15px}
+.cal .ch button{height:34px;border-radius:9px;border:1px solid var(--line);background:#0a1a3c;cursor:pointer;font-size:16px}
+.cal .ch button:disabled{opacity:.3;cursor:default}
+.cal .wd,.cal .dg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .wd span{font-size:12px;letter-spacing:.1em;color:var(--mut);font-weight:700;padding:4px 0}
+.cal .dg button,.cal .dg i{height:38px;border-radius:50%;border:0;background:transparent;font-size:16px;font-style:normal;display:flex;align-items:center;justify-content:center}
+.cal .dg button{cursor:pointer}
+.cal .dg button:hover:not(:disabled){background:#19e3ff33}
+.cal .dg button:disabled{color:#3d5078;cursor:not-allowed;text-decoration:line-through}
+.cal .dg i{color:#2d4268}
+.cal .dg .tdy{box-shadow:0 0 0 1px var(--cy) inset}
+.cal .dg .sel{background:var(--cy);color:#02101f;font-weight:700}
+.cal .lim{margin:8px 0 0;font-size:13px;color:var(--mut);text-align:center}
+/* ---- acceso ---- */
+.lg{position:fixed;inset:0;z-index:90;background:radial-gradient(900px 600px at 20% 0%,#16348a66,transparent),radial-gradient(800px 600px at 90% 100%,#6a2ee066,transparent),var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1200px;transition:opacity .5s,transform .5s}
+.lg[hidden]{display:none}
+.lg.out{opacity:0;transform:scale(1.08);pointer-events:none}
+.lg .grid{position:absolute;left:-60%;right:-60%;bottom:-25%;height:75%;background-image:linear-gradient(var(--cy) 1px,transparent 1px),linear-gradient(90deg,var(--cy) 1px,transparent 1px);background-size:64px 64px;opacity:.22;transform:perspective(420px) rotateX(70deg);transform-origin:50% 100%;animation:fl 5s linear infinite;mask-image:linear-gradient(to top,#000 25%,transparent)}
+.stage{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .15s ease-out;pointer-events:none}
+.bigcube{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;transform-style:preserve-3d;animation:rot3 18s linear infinite}
+.bigcube i{position:absolute;inset:0;border:2px solid #19e3ff88;background:linear-gradient(135deg,#19e3ff10,#8b5cf610);box-shadow:0 0 40px #19e3ff33 inset,0 0 20px #19e3ff22}
+.bigcube i:nth-child(1){transform:translateZ(150px)}.bigcube i:nth-child(2){transform:rotateY(180deg) translateZ(150px)}
+.bigcube i:nth-child(3){transform:rotateY(90deg) translateZ(150px)}.bigcube i:nth-child(4){transform:rotateY(-90deg) translateZ(150px)}
+.bigcube i:nth-child(5){transform:rotateX(90deg) translateZ(150px)}.bigcube i:nth-child(6){transform:rotateX(-90deg) translateZ(150px)}
+.core{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;transform-style:preserve-3d;animation:rot3r 9s linear infinite}
+.core i{position:absolute;inset:0;border:2px solid var(--vi);background:#8b5cf622;box-shadow:0 0 24px #8b5cf6aa}
+.core i:nth-child(1){transform:translateZ(45px)}.core i:nth-child(2){transform:rotateY(180deg) translateZ(45px)}
+.core i:nth-child(3){transform:rotateY(90deg) translateZ(45px)}.core i:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}
+.core i:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.core i:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
+@keyframes rot3{from{transform:rotateX(-25deg) rotateY(0)}to{transform:rotateX(-25deg) rotateY(360deg)}}
+@keyframes rot3r{from{transform:rotateX(30deg) rotateY(360deg)}to{transform:rotateX(30deg) rotateY(0)}}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:2px solid #19e3ff66;box-shadow:0 0 30px #19e3ff44,0 0 30px #19e3ff22 inset;transform-style:preserve-3d}
+.ring.r1{width:520px;height:520px;margin:-260px 0 0 -260px;animation:spin1 14s linear infinite}
+.ring.r2{width:660px;height:660px;margin:-330px 0 0 -330px;border-color:#8b5cf666;box-shadow:0 0 30px #8b5cf644;animation:spin2 20s linear infinite}
+.ring.r3{width:400px;height:400px;margin:-200px 0 0 -200px;border-style:dashed;animation:spin1 9s linear infinite reverse}
+@keyframes spin1{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes spin2{from{transform:rotateY(70deg) rotateZ(0)}to{transform:rotateY(70deg) rotateZ(-360deg)}}
+.dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy);animation:fl2 6s ease-in-out infinite}
+@keyframes fl2{50%{transform:translateY(-26px) translateZ(60px);opacity:.4}}
+.lcard{position:relative;width:min(430px,calc(100vw - 32px));transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;animation:enter .8s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes enter{from{opacity:0;transform:translateZ(-300px) rotateX(25deg)}to{opacity:1}}
+.lcard .card{padding:30px 28px;background:linear-gradient(160deg,#122552ee,#0a1636ee);backdrop-filter:blur(8px);box-shadow:0 30px 80px #000c,0 0 60px #19e3ff2a,0 0 0 1px #19e3ff44 inset}
+.lcard .lz{transform:translateZ(40px)}
+.lcard h1{font-size:20px;text-align:center;text-shadow:0 0 18px #19e3ff88}
+.lcard .sub{text-align:center;color:var(--mut);letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin:6px 0 22px}
+.lf{display:grid;gap:5px;margin-bottom:14px}
+.lf label{font-size:12px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.inw{position:relative}
+.inw svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--cy);fill:none;stroke-width:1.8}
+.inw input{padding:13px 44px 13px 42px;font-size:18px;border-radius:12px;background:#040b1e}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;padding:8px;color:var(--mut)}
+.eye svg{position:static;transform:none;stroke:currentColor}
+.eye:hover{color:var(--cy)}
+.lgo{width:100%;padding:14px;font-size:16px;letter-spacing:.2em;margin-top:6px}
+.lerr{min-height:22px;text-align:center;color:#ff9fb3;font-size:15px;margin-top:12px}
+.shake{animation:shk .45s}
+@keyframes shk{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.lfoot{text-align:center;margin-top:10px;color:var(--mut);font-size:13px;letter-spacing:.08em}
+.user{color:var(--cy);font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:560px){.bigcube{transform:scale(.7)}.ring.r2{display:none}}
+.lf[hidden]{display:none}
+.lnk{background:none;border:0;color:var(--cy);cursor:pointer;font:inherit;font-size:14px;margin-top:10px;text-decoration:underline;width:100%}
+.act .card{text-align:center}.act h2{font-size:19px;margin:4px 0 10px;text-shadow:0 0 16px #19e3ff88}
+.act p{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 14px}
+.act .code{font-family:var(--f-d);font-size:26px;letter-spacing:.18em;color:var(--cy);background:#040b1e;border:1px solid var(--line);border-radius:12px;padding:12px 8px;margin:6px 0 10px;user-select:all}
+.act textarea{width:100%;min-height:96px;resize:vertical;background:#040b1e;color:#eaf3ff;border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.35 ui-monospace,Consolas,monospace;letter-spacing:.05em}
+.act textarea:focus{outline:2px solid var(--cy)}
+.act .wa{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;padding:12px;font-size:15px;letter-spacing:.06em;border-radius:12px;background:linear-gradient(180deg,#25d366,#128c4a);color:#04200f;font-weight:700;margin-top:10px}
+.act .row2{display:grid;gap:8px;margin-top:10px}
+.act .cli{color:var(--mut);font-size:13px;margin-bottom:8px}
+#lTag{font-size:13px;letter-spacing:.06em;white-space:nowrap;color:var(--mut)}#lTag.w{color:#ffd166}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:#0e2150;border:1px solid var(--cy);border-radius:12px;padding:10px 18px;box-shadow:0 10px 30px #000a,0 0 24px #19e3ff55}
+.pl{display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:end}
+.pl span{grid-column:1/-1;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+#mf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+@media (max-width:1050px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .seg{display:flex}
+  .work[data-v="edit"] .right{display:none}
+  .work[data-v="view"] .left{display:none}
+}
+@media (max-width:560px){.grid2,.grid3{grid-template-columns:1fr}.hero{padding-top:8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scene"><div class="floor"></div></div>
+<header class="top">
+  <div class="brand" id="goHome" title="Inicio"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div><b>FOLIO CONTROL DISCIPLINARIO</b><small>Sistema de folios</small></div></div>
+  <button class="btn sm" id="bFirm">Evaluador</button>
+  <button class="btn sm pri" id="bInst" hidden>Instalar aplicación</button>
+  <button class="btn sm" id="bLog">Bitácora</button>
+  <button class="btn sm" id="bBak">Copia de seguridad</button>
+  <span id="lTag" hidden></span><span class="user" id="uTag" hidden></span><button class="btn sm danger" id="bOut" hidden>Salir</button>
+</header>
+<main id="app"></main>
+<div id="layer"></div>
+<div class="lg act" id="act" hidden style="z-index:98"><div class="grid"></div><div class="stage" id="stage3"></div>
+ <div class="lcard"><div class="card"><div class="lz">
+  <h1>Folio Control Disciplinario</h1><div class="sub" id="a_sub">Activación</div>
+  <h2 id="a_h"></h2><p id="a_p"></p><div class="cli" id="a_cli" hidden></div>
+  <div class="cli">Código de este equipo</div><div class="code" id="a_code"></div>
+  <button class="btn sm" type="button" id="a_copy" style="margin-bottom:12px">Copiar código</button>
+  <textarea id="a_key" spellcheck="false" autocomplete="off" placeholder="Pegue aquí su clave"></textarea>
+  <button class="btn pri lgo" type="button" id="a_go">Activar</button>
+  <div class="lerr" id="a_err" role="alert"></div>
+  <div class="row2"><button class="btn pri" type="button" id="a_inst" hidden>Instalar como aplicación</button><button class="btn" type="button" id="a_exp" hidden>Exportar mi copia de seguridad</button><a class="wa" id="a_wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a><button class="lnk" type="button" id="a_back" hidden>Volver</button></div>
+ </div></div></div></div>
+<div class="lg" id="login" hidden><div class="grid"></div>
+ <div class="stage" id="stage"><div class="ring r2"></div><div class="ring r1"></div><div class="ring r3"></div>
+  <div class="bigcube"><i></i><i></i><i></i><i></i><i></i><i></i><div class="core"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <span class="dot" style="left:12%;top:24%"></span><span class="dot" style="left:82%;top:18%;animation-delay:-2s"></span><span class="dot" style="left:70%;top:78%;animation-delay:-4s"></span><span class="dot" style="left:20%;top:70%;animation-delay:-1s"></span><span class="dot" style="left:46%;top:10%;animation-delay:-3s"></span></div>
+ <form class="lcard" id="lform" autocomplete="off" novalidate><div class="card"><div class="lz">
+  <h1>Folio Control Disciplinario</h1><div class="sub" id="l_sub">Acceso al sistema</div>
+  <div class="lf"><label for="l_u">Usuario</label><div class="inw"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><input id="l_u" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Su usuario"></div></div>
+  <div class="lf"><label for="l_p">Contraseña</label><div class="inw"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="l_p" type="password" autocomplete="current-password" placeholder="Su contraseña"><button type="button" class="eye" id="l_eye" aria-label="Mostrar u ocultar contraseña"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+  <div class="lf" id="l_p2f" hidden><label for="l_p2">Repetir contraseña</label><div class="inw"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="l_p2" type="password" autocomplete="new-password" placeholder="Repita su contraseña"></div></div>
+  <button class="btn pri lgo" id="l_go" type="submit">Ingresar</button>
+  <div class="lerr" id="l_err" role="alert"></div><button class="lnk" type="button" id="l_forgot" hidden>Olvidé mi contraseña</button><button class="lnk" type="button" id="l_inst" hidden>Instalar como aplicación</button><div class="lfoot" id="l_foot"></div></div></div></form></div>
+
+
+<script>
+"use strict";
+/* ============ utilidades ============ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const p2=v=>String(v||"").replace(/\D/g,"").slice(0,2).padStart(2,"0");
+const LS="folio_cd_proto_v1";
+const MESES=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
+const OCC=/(?<![A-Za-zÁÉÍÓÚÑáéíóúñ])X{2,}(?![A-Za-zÁÉÍÓÚÑáéíóúñ])/g;
+const CAP=50; /* líneas por página (estimación) */
+
+/* ============ catálogo (textos del PDF) ============ */
+const G_AP="Apertura y registro",G_AD="Anotaciones administrativas",G_CO="Conceptos",G_CF="Cultura física",G_FE="Felicitación",G_CI="Cierre";
+const CAT=[
+{id:"apertura",g:G_AP,m:"Apertura",t:"APERTURA.",x:"En la fecha se abre el presente folio de vida por nuevo lapso, del {{Fecha de inicio del lapso}} al {{Fecha de fin del lapso}}."},
+{id:"registro",g:G_AP,m:"Registro (código de honor)",t:"REGISTRO:",x:"en la fecha se hace el presente registro al mencionado soldado profesional, reiterando su compromiso de cumplir fiel y plenamente durante el nuevo lapso evaluable, con el código de honor, principios y valores del ejército nacional.\n## CODIGO DE HONOR\nComo Soldado del Ejército, acato con honor la constitución, fundamento mi conducta en principios y valores, soy leal a mi patria mi institución y mi familia."},
+{id:"ratif",g:G_AD,m:"Ratificación en el cargo",t:"ANOTACIÓN ADMINISTRATIVA:",x:"En la presente fecha se ratifica, para que se desempeñe en el cargo de {{Cargo que desempeñará}} en la Compañía {{Compañía}}, Pelotón N° {{Pelotón (número)}}, Escuadra N° {{Escuadra (número)}}."},
+{id:"asigeva",g:G_AD,m:"Asignación de evaluador",t:"ANOTACIÓN ADMINISTRATIVA: ASIGNACIÓN DE EVALUADOR.",x:"en la presente fecha se asigna como evaluador al señor {{Grado del evaluador}} {{Apellidos y nombres del evaluador}} {{Cargo del evaluador}}."},
+{id:"cameva",g:G_AD,m:"Cambio de evaluador",t:"ANOTACIÓN ADMINISTRATIVA: CAMBIO DE EVALUADOR.",x:"en la presente fecha se realiza el cambio de Evaluador por Traslado de acuerdo a OAP {{No. de la OAP}} del {{Fecha de la OAP}}, asignándose al {{Grado del nuevo evaluador}} {{Apellidos y nombres del nuevo evaluador}}."},
+{id:"extrcode",g:G_AD,m:"Extracción área operaciones (plan moral)",t:"ANOTACIÓN ADMINISTRATIVA: EXTRACCION AREA OPERACIONES.",x:"En la presente fecha es extraído del área de operaciones de acuerdo a lo ordenado para salir a disfrutar del plan de moral y bienestar, acuerdo al ciclo CODE."},
+{id:"extrper",g:G_AD,m:"Extracción área operaciones (permiso)",t:"ANOTACIÓN ADMINISTRATIVA: EXTRACCION AREA OPERACIONES.",x:"En la presente fecha es extraído del área de operaciones de acuerdo a lo ordenado para salir a disfrutar del permiso, acuerdo al ciclo CODE."},
+{id:"extrmed",g:G_AD,m:"Extracción área operaciones (tratamiento médico)",t:"ANOTACIÓN ADMINISTRATIVA: EXTRACCION AREA OPERACIONES.",x:"En la presente fecha es extraído del área de operaciones de acuerdo a lo ordenado para realizar tratamiento médico."},
+{id:"permmb",g:G_AD,m:"Permiso (plan moral y bienestar)",t:"ANOTACIÓN ADMINISTRATIVA: PERMISO.",x:"En la presente fecha sale a permiso en cumplimiento plan moral bienestar, del {{Semestre (I o II)}} Semestre autorizado de acuerdo a boleta de salida No {{No. de boleta de salida}} Registrada en el folio No {{No. de folio}} orden de semanal No {{No. de orden semanal}} Articulo {{No. de artículo}}, autorizándose 30 días calendario, realizando presentación el día {{Fecha de presentación}} a las {{Hora de presentación}}."},
+{id:"permley",g:G_AD,m:"Permiso (Ley María)",t:"ANOTACIÓN ADMINISTRATIVA: PERMISO:",x:"En la presente fecha sale por permiso ley maría en cumplimiento LEY 2114 del 29 de Julio DE 2021, autorizado de acuerdo a boleta de salida No {{No. de boleta de salida}} Registrada en el folio No {{No. de folio}} orden de semanal No {{No. de orden semanal}} Articulo {{No. de artículo}}, autorizándose dos semanas calendario, realizando presentación el día {{Fecha de presentación}} a las {{Hora de presentación}}."},
+{id:"permmat",g:G_AD,m:"Permiso especial por matrimonio",t:"ANOTACIÓN ADMINISTRATIVA: PERMISO:",x:"En la presente fecha sale a permiso especial por Matrimonio, en cumplimiento DIRECTIVA PERMANENTE 00222 DE 2017 “POLITICAS Y LINEAMIENTOS EN FAMILIA Y BIENESTAR DEL EJERCITO NACIONAL, autorizado de acuerdo a boleta de salida No {{No. de boleta de salida}} Registrada en el folio No {{No. de folio}} orden de semanal (día) No {{No. de orden semanal}} Articulo {{No. de artículo}}, autorizándose Ocho días (08), calendario, realizando presentación el día {{Fecha de presentación}} a las {{Hora de presentación}}."},
+{id:"termcode",g:G_AD,m:"Término permiso (plan moral y bienestar)",t:"ANOTACIÓN ADMINISTRATIVA: TERMINO PERMISO.",x:"En la presente fecha se presenta por termino CODE, en cumplimiento plan moral bienestar del {{Semestre (I o II)}} Semestre ordenado por el Comando de la unidad."},
+{id:"termley",g:G_AD,m:"Término permiso (Ley María)",t:"ANOTACIÓN ADMINISTRATIVA: TERMINO PERMISO.",x:"En la presente fecha se presenta por termino permiso ley maría, en cumplimiento LEY 2114 del 29 de Julio DE 2021 autorizado por el Comando de la unidad."},
+{id:"termmat",g:G_AD,m:"Término permiso especial por matrimonio",t:"ANOTACIÓN ADMINISTRATIVA: TERMINO PERMISO.",x:"En la presente fecha se presenta por termino permiso especial por matrimonio, en cumplimiento DIRECTIVA PERMANENTE 00222 DE 2017 “POLITICAS Y LINEAMIENTOS EN FAMILIA Y BIENESTAR DEL EJERCITO NACIONAL, autorizado por el Comando de la unidad."},
+{id:"termmed",g:G_AD,m:"Término incapacidad médica",t:"ANOTACIÓN ADMINISTRATIVA: TERMINO PERMISO.",x:"En la presente fecha se presenta por termino de incapacidad médica, a la unidad."},
+{id:"incap",g:G_AD,m:"Incapacidad médica",t:"ANOTACIÓN ADMINISTRATIVA: INCAPACIDAD MEDICA.",x:"En la fecha inicia incapacidad medica en las instalaciones de la unidad y/o (CASA) (según la incapacidad), por un lapso de {{Días de incapacidad (número)}} días iniciando con fecha {{Fecha de inicio de la incapacidad}} hasta el {{Fecha de fin de la incapacidad}}, emitida por el dispensario medico de {{Lugar del dispensario}}."},
+{id:"inirt",g:G_AD,m:"Inicio reentrenamiento",t:"ANOTACIÓN ADMINISTRATIVA: INICIO REENTRENAMIENTO:",x:"En la presente fecha inicia Reentrenamiento en cumplimiento al CODE de acuerdo a lo planeado por el Comando de la Unidad."},
+{id:"termrt",g:G_AD,m:"Término reentrenamiento",t:"ANOTACIÓN ADMINISTRATIVA: TERMINO REENTRENAMIENTO:",x:"En la presente fecha termina Reentrenamiento en cumplimiento al CODE de acuerdo a lo planeado por el Comando de la Unidad sin novedad."},
+{id:"inimil",g:G_AD,m:"Inicio operaciones militares",t:"ANOTACIÓN ADMINISTRATIVA: INICIO OPERACIONES MILITARES.",x:"En la presente fecha se da inicio al cumplimiento de la orden de operaciones “{{Nombre de la operación}} No {{No. de la orden de operaciones}}”."},
+{id:"vac",g:G_AD,m:"Vacaciones",t:"ANOTACIÓN ADMINISTRATIVA: VACACIONES",x:"El Comandante del Batallón de {{Nombre del Batallón}} de acuerdo a circular no. {{No. de circular}} del {{Fecha de la circular}}, autoriza disfrute vacaciones mes {{Mes y año de las vacaciones}} al personal militar 30 días desde el {{Fecha de inicio de las vacaciones}} a las {{Hora de inicio}} al {{Fecha de fin de las vacaciones}} a las {{Hora de fin}}. Acuerdo orden (día) semanal {{No. de orden semanal}} Art. {{No. de artículo}}."},
+{id:"tvac",g:G_AD,m:"Término vacaciones",t:"ANOTACIÓN ADMINISTRATIVA: TERMINO VACACIONES",x:"En la presente fecha se presenta por termino del disfrute vacaciones mes {{Mes y año de las vacaciones}} de acuerdo a circular no. {{No. de circular}} del {{Fecha de la circular}}. Acuerdo orden (día) semanal {{No. de orden semanal}} Art. {{No. de artículo}}."},
+{id:"solret",g:G_AD,m:"Solicitud de retiro del servicio activo",t:"ANOTACIÓN ADMINISTRATIVA: SOLICITUD RETIRO SERVICIO ACTIVO. (DE ACUERDO A LAS CAUSALES)",x:"En la presente fecha realiza la solicitud de retiro por la causal, {{Causal del retiro}}."},
+{id:"notret",g:G_AD,m:"Notificación de retiro del servicio activo",t:"ANOTACIÓN ADMINISTRATIVA: NOTIFICACIÓN RETIRO SERVICIO ACTIVO.",x:"en la presente fecha se le notifica, mediante Orden Administrativa de Personal del Comando del Ejército Nacional No {{No. de la Orden Administrativa de Personal}} de fecha {{Fecha de la orden}}, con novedad fiscal {{Fecha de la novedad fiscal}}, en la cual es retirado del Ejército Nacional con pase a la Reserva."},
+{id:"movper",g:G_AD,m:"Movimiento de personal",t:"ANOTACIÓN ADMINISTRATIVA: MOVIMIENTO DE PERSONAL.",x:"en la presente fecha se realiza el cambio de Compañía de acuerdo al acta de traspaso de personal No {{No. del acta de traspaso}} de fecha {{Fecha del acta}}, a la Compañía {{Compañía de destino}}, por orden del Comando del Batallón, para que se desempeñe de acuerdo a sus especialidades y habilidades."},
+{id:"salcur",g:G_AD,m:"Salida a curso",t:"ADMINISTRATIVA: SALIDA CURSO.",x:"En la fecha de acuerdo a radiograma No {{No. de radiograma}} de fecha {{Fecha del radiograma}}, sale como aspirante a realizar curso de {{Nombre del curso}} al {{Lugar del curso}}."},
+{id:"informe",g:G_AD,m:"Informe (incumplimiento de órdenes)",t:"ANOTACIÓN ADMINISTRATIVA: INFORME:",x:"En la presente fecha se le realiza informe por incumplir las ordenes de carácter permanente emitidas por el comando del Batallón, Compañía y Pelotón, al encontrarse {{Hecho observado}}, de acuerdo a orden del día No {{No. de orden del día}} Articulo {{No. de artículo}}, Anexo ampliación en Informe."},
+{id:"cpos",g:G_CO,m:"Concepto positivo [Indicador y factor]",b:1,t:"CONCEPTO POSITIVO:",x:"En la presente fecha se emite un concepto positivo al soldado profesional por {{Motivo por el cual se destacó en el mes (comportamientos o habilidades observadas)}}, demostrando su sentido de pertenecía por la institución y la unidad, de igual manera su comportamiento refleja los principios, valores y profesionalismo en cada una de las ordenes emitidas por sus superiores, cualidades incólumes en los hombres que conforman esta unidad."},
+{id:"cneg",g:G_CO,m:"Concepto negativo [Indicador y factor]",b:1,t:"CONCEPTO NEGATIVO:",x:"En la presente fecha se emite un concepto negativo al soldado profesional por {{Motivo de la falta observada en el mes}}, demostrado su falta de profesionalismo y desinterés en el incumplimiento de las ordenes de carácter permanente emitidas por el comando del {{Comando que emitió la orden (Pelotón, Compañía, Batallón, Brigada, División, Fuerza de Tarea…)}}, se exhorta al servidor público a mejorar su comportamiento en benéfico de la institución."},
+{id:"cf",g:G_CF,m:"Prueba física",t:"CULTURA FÍSICA - PRUEBA FÍSICA:",x:"En la fecha se evalúa la cultura física con los siguientes resultados así: DIFERENCIA TALLA-PESO PRUEBA FÍSICA Edad: {{Edad (años)}} años Flexiones de Abdominales: {{Flexiones de abdominales (cantidad)}} {{Flexiones de abdominales (%)}} Estatura: {{Estatura (metros)}} Mts Flexiones de Brazos: {{Flexiones de brazos (cantidad)}} {{Flexiones de brazos (%)}} Peso: {{Peso (kg)}} Kg. Carrera 1,5 Millas: {{Carrera 1,5 millas (tiempo)}} {{Carrera 1,5 millas (%)}} Diferencia: {{Diferencia}} Total Prueba Física: {{Total prueba física (puntos)}} Puntos."},
+{id:"felic",g:G_FE,m:"Felicitación (indicador y factor)",b:1,t:"FELICITACIÓN:",x:"El comando del {{Comando que felicita (Pelotón, Compañía, Batallón, Brigada, División, Fuerza de Tarea…)}}, felicita al soldado profesional por {{Motivo por el cual se destacó en el mes (comportamientos o habilidades observadas)}}, demostrando su sentido de pertenecía por la institución y la unidad, de igual manera su comportamiento refleja los principios, valores y profesionalismo en cada una de las ordenes emitidas por sus superiores, cualidades incólumes en los hombres que conforman esta unidad, de acuerdo orden semanal No. {{No. de orden semanal}} Art. {{No. de artículo}}."},
+{id:"cierre1",g:G_CI,m:"Cierre · término de lapso calificable",t:"ANOTACIÓN ADMINISTRATIVA CIERRE:",x:"En la fecha se cierra el presente folio de vida por término de lapso calificable."},
+{id:"cierre2",g:G_CI,m:"Cierre · sueldo de retiro (pase a la reserva)",t:"ANOTACIÓN ADMINISTRATIVA CIERRE:",x:"En la fecha se cierra el presente folio de vida por tener derecho al sueldo de retiro de acuerdo a la Orden Administrativa de Personal N° {{No. de la OAP}} de fecha {{Fecha de la OAP}}, con pase a la reserva."},
+{id:"cierre3",g:G_CI,m:"Cierre · traslado",t:"ANOTACIÓN ADMINISTRATIVA CIERRE:",x:"En la fecha se cierra el presente folio de vida por TRASLADO de acuerdo a la Orden Administrativa de Personal N° {{No. de la OAP}} de fecha {{Fecha de la OAP}}, al Batallón {{Batallón de destino}}."},
+{id:"cierre4",g:G_CI,m:"Cierre · retiro del servicio",t:"ANOTACIÓN ADMINISTRATIVA CIERRE:",x:"En la fecha se cierra el presente folio de vida por retiro mediante Orden Administrativa de Personal del Comando del Ejército Nacional No {{No. de la OAP}} de fecha {{Fecha de la OAP}}, con novedad fiscal {{Fecha de la novedad fiscal}}, en la cual es retirado del Ejército Nacional con pase a la Reserva notificado acuerdo a la anotación N° {{No. de la anotación de notificación}} del presente folio de vida."}
+];
+const colon=t=>{t=String(t||"").replace(/[\s.:]+$/,"");return t?t+":":""};
+CAT.forEach(k=>k.t=colon(k.t));
+const IND=[
+{n:"CONDICIONES PERSONALES",f:["CAPACIDAD DE DINAMISMO. (PRO ACTIVIDAD)","EXPRESIÓN ORAL O ESCRITA","CORTESIA MILITAR","CULTURA GENERAL","CUMPLIMIENTO DE COMPROMISOS ADQUIRIDOS CON TERCEROS","DOMINIO DE SÍ MISMO","PUNTUALIDAD A LOS ACTOS DEL SERVICIO Y/O PRESENTACIONES","DISPOSICIÓN Y ACTITUD HACIA LA COLABORACIÓN","CAPACIDAD PARA ASIMILAR LA CRÍTICA","ESPÍRITU DE INVESTIGACIÓN Y CREATIVIDAD","COMPORTAMIENTO EN ACTOS PÚBLICOS DE CARÁCTER PARTICULAR","SOLIDARIDAD PARA CON LA INSTITUCIÓN Y SUS MIEMBROS","PERSONALIDAD DEFINIDA ACUERDO CON SU GRADO","ESPÍRITU DE CUERPO"]},
+{n:"CONDICIONES PROFESIONALES",f:["ACTUALIZACIÓN Y CAPACITACIÓN EN TEMAS DE LA PROFESIÓN MILITAR","APLICACIÓN DE CONOCIMIENTOS EN DESARROLLO DE TAREAS EN BENEFICIO DE LA FUERZA","CAPACIDAD DE RECOLECCIÓN Y ANÁLISIS DE INFORMACIÓN DE APLICACIÓN PARA LA INTELIGENCIA","ESPÍRITU DE SUPERACIÓN PERSONAL EN EL CAMPO MILITAR. (CURSOS MILITARES)","MEJORAMIENTO DE LA DISCIPLINA E IMAGEN INSTITUCIONAL","CURSOS Y ESTUDIOS REALIZADOS DE CARÁCTER NO MILITAR"]},
+{n:"DESEMPEÑO EN EL CARGO",f:["CUMPLIMIENTO DE FUNCIONES Y RESPONSABILIDADES INHERENTES AL CARGO","CAPACIDAD PARA TRABAJO EN EQUIPO","CONSAGRACIÓN AL TRABAJO","CORRECCIÓN DE OBSERVACIONES Y FALLAS","CUMPLIMIENTO MISIÓN TÁCTICA PRINCIPAL","CUMPLIMIENTO DE OBJETIVOS PROPUESTOS","DESEMPEÑO EN FUNCIONES ADICIONALES O ENCARGOS"]},
+{n:"ÉTICA MILITAR",sub:{
+"HONOR":["Obrar recto e irreprochable."],
+"LEALTAD":["Fidelidad, sinceridad, sentido de pertenencia y franqueza para con la Institución, superiores y los subordinados"],
+"VALOR":["Coraje, arrojo, valentía, ímpetu, bravura, intrepidez, demostradas en desarrollo de acciones contra el enemigo."],
+"ABNEGACIÓN":["Sacrificio de propios intereses al servicio de la institución militar y del interés general."],
+"SUBORDINACIÓN":["Sujeción, dependencia y obediencia al mando superior.","Cumplimiento de las normas militares relacionadas con la subordinación y obediencia."],
+"COMPAÑERISMO":["Vinculo de armonía y correspondencia espontánea entre compañeros."],
+"VERACIDAD":["Realidad en las cosas que se dicen o se hacen."],
+"JUSTICIA":["Imparcialidad, equidad, rectitud.","Cumplimiento estricto a normas de Derechos Humanos y DIH.","Aplicación estricta e imparcial de los reglamentos vigentes legales y códigos disciplinarios y de JPM."],
+"RESPETO A LA CONDICIÓN MILITAR":["Comportamiento personal, familiar, profesional y social ajustado a las normas de conducta, educación y urbanidad.","Uso de uniformes, insignias y distintivos acuerdo con las disposiciones reglamentarias vigentes.","Porte militar.","Presentación personal.","Observancia de la ley y disposiciones gubernamentales.","Respeto a las autoridades civiles y de policía.","Comportamiento en Actos públicos y ceremonias de carácter militar."]}}];
+const BLD={cpos:"CONCEPTO POSITIVO",cneg:"CONCEPTO NEGATIVO",felic:"FELICITACIÓN"};
+const clean=t=>t.replace(/[\s.]+$/,"");
+function bldTitle(kind,b){const parts=[];if(b.ind)parts.push(b.ind);if(b.fac)parts.push(clean(b.fac));if(b.subs&&b.subs.length)parts.push(b.subs.map(clean).join(" - "));return colon(BLD[kind]+(parts.length?": "+parts.join(", "):""))}
+const GRUPOS=[G_AP,G_AD,G_CO,G_CF,G_FE,G_CI];
+function fromTpl(x){const labels=[];const text=x.replace(/\{\{(.*?)\}\}/g,(_,l)=>{labels.push(l);return "XXX"});return{text,labels}}
+
+/* ============ estado ============ */
+let S,view={name:"home",id:null,tab:"edit"};
+const memo=(s,l)=>{const r=fromTpl(s);return r};
+function seed(){
+  const c=id=>CAT.find(k=>k.id===id);
+  const mk=(id,d,m,txt)=>{const k=c(id),r=fromTpl(k.x);return{id:uid(),cat:id,titulo:k.t,texto:txt||r.text,labels:txt?[]:r.labels,dia:d,mes:m,firm:{grado:"SS",nombres:"EJEMPLO EVALUADOR UNO",cargo:"Comandante de Escuadra"}}};
+  const f={id:uid(),demo:true,hdr:{grado:"SLP",nombres:"APELLIDO APELLIDO NOMBRE (EJEMPLO)",cc:"1.000.000.000",codigo:"1.000.000.000",unidad:"BILAC",anio:"2024-2025",cargo:"FUSILERO"},pageHdr:{},
+   notes:[mk("apertura","01","12","En la fecha se abre el presente folio de vida por nuevo lapso, del 01 de diciembre de 2024 al 30 de noviembre de 2025."),mk("registro","01","12"),
+   mk("cpos","31","12","En la presente fecha se emite un concepto positivo al soldado profesional por la honradez que ha demostrado en el cargo que está desempeñando, demostrando su sentido de pertenecía por la institución y la unidad, de igual manera su comportamiento refleja los principios, valores y profesionalismo en cada una de las ordenes emitidas por sus superiores, cualidades incólumes en los hombres que conforman esta unidad."),mk("vac","15","06"),mk("tvac","15","07"),mk("permmb","12","03")]};
+  return{folios:[f],firm:{grado:"SS",nombres:"EJEMPLO EVALUADOR UNO",cargo:"Comandante de Escuadra"},tpls:[],cargos:["Comandante de Compañía","Comandante de Escuadra","Comandante de Pelotón","Comandante de Batallón"],grados:["SLP","SLV","CABO TERCERO","CABO SEGUNDO","SARGENTO SEGUNDO","SARGENTO VICEPRIMERO","SUBTENIENTE","TENIENTE","CAPITÁN"],opts:{ent:true}};
+}
+const yearsOf=f=>{const m=(f.hdr.anio||"").match(/\d{4}/g)||[];const a=+m[0]||new Date().getFullYear(),b=+m[1]||a;const l=[];for(let y=Math.min(a,b)-1;y<=Math.max(a,b)+1;y++)l.push(y);return{a,b,list:l}};
+const defYear=(f,mes)=>{const y=yearsOf(f);return +mes>=12?y.a:y.b};
+const noteKey=n=>(+n.anio||0)*10000+(+n.mes||0)*100+(+n.dia||0);
+function sortNotes(f){f.notes=f.notes.map((n,i)=>[n,i]).sort((x,y)=>noteKey(x[0])-noteKey(y[0])||x[1]-y[1]).map(x=>x[0])}
+function migrate(){S.folios.forEach(f=>{f.notes.forEach(n=>{n.titulo=colon(n.titulo||"");if(!n.anio)n.anio=String(defYear(f,n.mes))});sortNotes(f)});S.tpls.forEach(t=>t.titulo=colon(t.titulo))}
+function load(){try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}if(!S||!S.folios)S=seed();
+  S.opts=S.opts||{ent:true};S.tpls=S.tpls||[];S.cargos=S.cargos||[];S.grados=S.grados||[];migrate();}
+function save(){try{S.ls=effNow();localStorage.setItem(LS,JSON.stringify(S));sv(LS_Z,"1")}catch(e){}}
+const F=()=>S.folios.find(f=>f.id===view.id);
+function today(){const d=new Date();return{dia:p2(d.getDate()),mes:p2(d.getMonth()+1)}}
+function remember(list,v){v=(v||"").trim();if(v&&!S[list].some(x=>x.toLowerCase()===v.toLowerCase()))S[list].push(v)}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+
+/* ============ paginación y papel ============ */
+const capOf=i=>i%2===0?50:62; /* páginas impares llevan encabezado completo; las pares solo la tabla */
+function lines(n){let tot=0;n.texto.split("\n").forEach((p,i)=>{tot+= p.trim()?Math.ceil(((i===0?n.titulo.length+1:0)+p.length)/62)+(p.startsWith("## ")?1:0):1});return tot}
+function paginate(notes){const pg=[];let cur=[],u=0;notes.forEach(n=>{const c=lines(n)+6;if(cur.length&&u+c>capOf(pg.length)){pg.push({notes:cur,used:u,cap:capOf(pg.length)});cur=[];u=0}cur.push(n);u+=c});pg.push({notes:cur,used:u,cap:capOf(pg.length)});return pg}
+const hdrFor=(f,i)=>({...f.hdr,...(f.pageHdr&&f.pageHdr[i]||{})});
+function ph(s,word){return esc(s).replace(OCC,m=>word?"":`<span class="ph">${m}</span>`)}
+function noteBody(n,word){
+  const ps=n.texto.split("\n").filter(p=>p.trim()!==""),f=n.firm||{};let out="",first=true;
+  ps.forEach(p=>{
+    if(p.startsWith("## ")){out+=`<p class="c">${esc(p.slice(3))}</p>`;first=false;return}
+    if(first){out+=`<p><b>${esc(n.titulo)}</b> ${ph(p,word)}</p>`;first=false}else out+=`<p>${ph(p,word)}</p>`});
+  if(!ps.length)out=`<p><b>${esc(n.titulo)}</b></p>`;
+  out+=`<div class="sig"><div class="who">${esc(((f.grado||"")+" "+(f.nombres||"")).trim().toUpperCase())}&nbsp;</div><div class="line"></div><div class="cargo">${esc(f.cargo||"")}&nbsp;</div></div>`;
+  return out}
+function pageHTML(f,i,pg,total,word){
+  const h=hdrFor(f,i),full=i%2===0,ent=S.opts.ent;
+  const rows=pg.notes.map(n=>{const idx=f.notes.indexOf(n)+1;
+    return `<tr><td class="nb">${String(idx).padStart(2,"0")}</td><td class="nb">${esc(n.dia)}</td><td class="nb">${esc(n.mes)}</td><td class="tx">${noteBody(n,word)}</td><td class="nb en">${ent?esc(n.dia):""}</td><td class="nb en">${ent?esc(n.mes):""}</td><td class="nb"></td></tr>`}).join("");
+  const fill=Math.max(0,pg.cap-pg.used);
+  const fr=`<tr><td class="nb" style="height:${fill*12}px">&nbsp;</td><td class="nb"></td><td class="nb"></td><td class="tx"></td><td class="nb"></td><td class="nb"></td><td class="nb"></td></tr>`;
+  const top=full?`<div class="tt">FOLIO CONTROL DISCIPLINARIO</div>
+<div class="idt">IDENTIFICACIÓN DEL EVALUADO</div>
+<table><tr><td style="width:70px"><span class="lb">01. GRADO</span><span class="vl">${esc(h.grado)}</span></td><td><span class="lb">02. APELLIDOS Y NOMBRES DEL EVALUADO</span><span class="vl nm">${esc(h.nombres)}</span></td><td style="width:200px"><span class="lb">03. CC.</span> <span class="iv">${esc(h.cc)}</span><br><span class="lb">CÓDIGO</span> <span class="iv">${esc(h.codigo)}</span></td></tr></table>
+<table><tr><td style="width:230px"><span class="lb">04. UNIDAD U ORGANIZACIÓN</span><span class="vl">${esc(h.unidad)}</span></td><td style="width:150px"><span class="lb">05. AÑO</span><span class="vl">${esc(h.anio)}</span></td><td><span class="lb">06. CARGO</span><span class="vl">${esc(h.cargo)}</span></td></tr></table>
+<table><tr><td class="sec">REGISTRO ACTUACIONES Y DESEMPEÑOS SIGNIFICATIVOS</td></tr></table>`:"";
+  return `<div class="paper"><div class="cls">RESTRINGIDO</div>${top}
+<table><colgroup><col style="width:36px"><col style="width:36px"><col style="width:36px"><col><col style="width:36px"><col style="width:36px"><col style="width:84px"></colgroup>
+<tr><td colspan="3" class="lb" style="text-align:left">7. FECHA</td><td rowspan="2" class="h2" style="vertical-align:middle">08. ANOTACIONES Y CONCEPTOS</td><td colspan="3" class="h2">09. ENTERADO – NOTIFICADO<br>RECLAMO (SI ES DEL CASO)</td></tr>
+<tr><td class="h2">No.</td><td class="h2">DÍA</td><td class="h2">MES</td><td class="h2">DÍA</td><td class="h2">MES</td><td class="h2">FIRMA</td></tr>
+${rows}${fr}<tr><td colspan="7" style="border-top:1px solid #000;padding:0;height:0"></td></tr></table>
+<div class="cls b">RESTRINGIDO</div></div>`}
+
+/* ============ vistas ============ */
+function render(){
+  const app=$("#app");
+  if(view.name==="home")renderHome(app);else renderFolio(app);
+  const hm=view.name==='home';$('#bFirm').hidden=hm;
+  tiltInit();fitSheets();
+}
+function renderHome(app){
+  app.innerHTML=`<section class="hero"><div><h1>Folio <span>Control</span><br>Disciplinario</h1><p>Llene el folio paso a paso y descárguelo en Word listo para imprimir. Sus datos se guardan solo en este dispositivo.</p></div>
+  <div class="row" style="margin-left:auto"><button class="btn pri" id="myF">Mis folios</button><button class="btn pri" id="newF">+ Apertura de folio</button><button class="btn pri" id="recF">Recibir folio</button></div></section>`;
+  $("#newF").onclick=()=>headerModal(null);
+  $("#myF").onclick=foliosModal;$("#recF").onclick=receiveModal;
+}
+function foliosModal(){
+  const m=modal(`<h3>Mis folios (${S.folios.length})</h3>
+  ${S.folios.length>6?'<input id="ff" placeholder="Buscar por nombre, C.C., unidad o periodo…" style="margin-top:10px">':""}
+  <div class="notes" id="fl" style="max-height:60vh;margin-top:12px"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn" id="fc">Cerrar</button></div>`,true);
+  const draw=()=>{const q=(($("#ff",m)||{}).value||"").toLowerCase().trim();
+    const list=S.folios.filter(f=>!q||[f.hdr.grado,f.hdr.nombres,f.hdr.cc,f.hdr.unidad,f.hdr.anio].join(" ").toLowerCase().includes(q));
+    $("#fl",m).innerHTML=list.map(f=>`<div class="nrow" style="grid-template-columns:1fr auto"><div class="t"><b>${esc(f.hdr.grado)} ${esc(f.hdr.nombres)}${f.demo?" · EJEMPLO":""}</b><small>${esc(f.hdr.anio||"Sin periodo")} · ${esc(f.hdr.unidad)} · C.C. ${esc(f.hdr.cc)} · ${f.notes.length} anotación(es)${f.pdf?" · PDF de soporte ✓":""}</small></div><div class="row"><button class="btn sm" data-o="${f.id}">Abrir</button><button class="btn sm" data-s="${f.id}">Enviar</button><button class="btn danger sm" data-x="${f.id}" aria-label="Eliminar folio">✕</button></div></div>`).join("")||'<p class="muted">No hay folios que coincidan. Pulse «+ Apertura de folio» para crear uno.</p>';
+    $$("[data-o]",m).forEach(b=>b.onclick=()=>{m.close();view={name:"folio",id:b.dataset.o,tab:"edit"};render()});
+    $$("[data-s]",m).forEach(b=>b.onclick=()=>{const g=S.folios.find(z=>z.id===b.dataset.s);m.close();sendModal(g)});
+    $$("[data-x]",m).forEach(b=>b.onclick=()=>{m.close();confirmBox("¿Eliminar este folio y todas sus anotaciones? Esta acción no se puede deshacer.",()=>{IDB.del(b.dataset.x).catch(()=>{});S.folios=S.folios.filter(f=>f.id!==b.dataset.x);save();render();foliosModal()})});};
+  $("#fc",m).onclick=m.close;const ff=$("#ff",m);if(ff)ff.oninput=draw;draw();
+}
+function renderFolio(app){
+  const f=F();if(!f){view={name:"home"};return render()}
+  const h=f.hdr,pgs=paginate(f.notes);
+  app.innerHTML=`<div class="bar"><h2>${esc(h.grado)} ${esc(h.nombres)} · ${esc(h.anio)}</h2><button class="btn sm" id="back">← Mis folios</button><button class="btn" id="snd">Enviar folio</button><button class="btn pri" id="dl">Descargar Word</button></div>
+  <div class="seg"><button class="btn ${view.tab==="edit"?"pri":""}" data-t="edit">Datos y anotaciones</button><button class="btn ${view.tab==="view"?"pri":""}" data-t="view">Vista previa</button></div>
+  <div class="work" data-v="${view.tab}"><div class="left">
+   <div class="card tilt"><h3>Datos del evaluado <button class="btn sm" id="eh">Editar</button></h3><dl class="kv z">
+    <dt>01 Grado</dt><dd>${esc(h.grado)}</dd><dt>02 Apellidos y nombres</dt><dd>${esc(h.nombres)}</dd><dt>03 C.C.</dt><dd>${esc(h.cc)}</dd><dt>Código</dt><dd>${esc(h.codigo)}</dd>
+    <dt>04 Unidad</dt><dd>${esc(h.unidad)}</dd><dt>05 Año</dt><dd>${esc(h.anio)}</dd><dt>06 Cargo</dt><dd>${esc(h.cargo)}</dd></dl></div>
+   <div class="card tilt"><h3>Evaluador actual <button class="btn sm" id="ef">Cambiar</button></h3><div class="z">${S.firm.nombres||S.firm.grado||S.firm.cargo?`<b>${esc((S.firm.grado+" "+S.firm.nombres).trim())}</b><br><span class="muted">${esc(S.firm.cargo)}</span>`:'<span class="warn">Sin evaluador. Pulse «Cambiar» para registrarlo.</span>'}<p class="hint">Se pone solo en cada anotación nueva. Si lo cambia, vale desde la siguiente anotación; las ya hechas no se modifican.</p></div></div>
+   ${pdfCardHtml(f)}
+   <div class="card tilt"><h3>Anotaciones (${f.notes.length}) <label class="row hint" style="margin:0;text-transform:none;letter-spacing:0;color:var(--mut);font-family:var(--f-b);font-size:14px"><input type="checkbox" id="ent" style="width:auto" ${S.opts.ent?"checked":""}> Enterado = fecha</label></h3>
+    <div class="notes z">${f.notes.map((n,i)=>`<div class="nrow"><span class="no">${String(i+1).padStart(2,"0")}</span><div class="t"><b>${esc(n.titulo)}</b><small>${esc(n.dia)}/${esc(n.mes)} · ${esc((n.firm&&n.firm.cargo)||"")}${(n.texto.match(OCC)||[]).length?' · <span class="warn">por completar</span>':""}</small></div><div class="row"><button class="btn sm" data-e="${n.id}">Editar</button><button class="btn danger sm" data-x="${n.id}">✕</button></div></div>`).join("")||'<p class="muted">Todavía no hay anotaciones.</p>'}</div>
+    <button class="btn pri" id="na" style="width:100%">+ Nueva anotación</button></div>
+  </div>
+  <div class="right"><div class="pages">${pgs.map((pg,i)=>`<div class="pgwrap"><div class="pglabel"><span>PÁGINA ${i+1} DE ${pgs.length}</span>${i%2===0?`<button class="btn sm" data-ph="${i}">Editar encabezado de esta página</button>`:`<span class="hint" style="margin:0">solo tabla (sin encabezado)</span>`}</div><div class="sheet"><div class="paper-host">${pageHTML(f,i,pg,pgs.length,false)}</div></div></div>`).join("")}</div></div></div>`;
+  $("#back").onclick=()=>{view={name:"home"};render()};
+  $$(".seg [data-t]").forEach(b=>b.onclick=()=>{view.tab=b.dataset.t;render();window.scrollTo(0,0)});
+  $("#eh").onclick=()=>headerModal(f);
+  $("#ef").onclick=()=>firmModal();
+  $("#na").onclick=()=>noteModal(null);
+  $("#dl").onclick=()=>downloadWord(f);$("#snd").onclick=()=>sendModal(f);bindPdf(f);
+  $("#ent").onchange=e=>{S.opts.ent=e.target.checked;save();render()};
+  $$("[data-e]").forEach(b=>b.onclick=()=>noteModal(f.notes.find(n=>n.id===b.dataset.e)));
+  $$("[data-x]").forEach(b=>b.onclick=()=>confirmBox("¿Eliminar esta anotación? Los números consecutivos se reorganizan.",()=>{f.notes=f.notes.filter(n=>n.id!==b.dataset.x);save();render()}));
+  $$("[data-ph]").forEach(b=>b.onclick=()=>headerModal(f,+b.dataset.ph));
+}
+function fitSheets(){
+  $$(".sheet").forEach(s=>{const w=s.clientWidth||s.parentElement.clientWidth,k=Math.min(1,w/816),p=$(".paper",s);if(!p)return;p.style.transform=`scale(${k})`;s.style.height=(1248*k)+"px"});
+}
+addEventListener("resize",fitSheets);
+
+/* ============ efecto 3D ============ */
+function tiltInit(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||matchMedia("(pointer:coarse)").matches)return;
+  $$(".tilt").forEach(el=>{
+    el.onpointermove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,m=el.classList.contains("fc")?9:3;el.style.setProperty("--ry",(x*m)+"deg");el.style.setProperty("--rx",(-y*m)+"deg")};
+    el.onpointerleave=()=>{el.style.setProperty("--ry","0deg");el.style.setProperty("--rx","0deg")};
+  });
+}
+
+/* ============ modales ============ */
+function modal(html,wide){const ov=document.createElement("div");ov.className="ov";ov.innerHTML=`<div class="modal ${wide?"wide":""}"><div class="card">${html}</div></div>`;
+  $("#layer").appendChild(ov);ov.addEventListener("mousedown",e=>{if(e.target===ov&&!ov.dataset.lock)close()});const close=()=>{ov.remove()};ov.close=close;return ov}
+function confirmBox(msg,ok,okLabel="Confirmar"){const m=modal(`<h3>Confirmar</h3><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="c0">Cancelar</button><button class="btn danger" id="c1">${okLabel}</button></div>`);
+  $("#c0",m).onclick=m.close;$("#c1",m).onclick=()=>{m.close();ok()}}
+function fld(id,label,val,extra=""){return `<div class="fld"><label for="${id}">${label}</label><input id="${id}" value="${esc(val)}" ${extra}></div>`}
+function dls(){return `<datalist id="dcmd">${["Pelotón","Compañía","Batallón","Brigada","División","Fuerza de Tarea","Comando Superior"].map(g=>`<option value="${g}">`).join("")}</datalist><datalist id="dgr">${S.grados.map(g=>`<option value="${esc(g)}">`).join("")}</datalist><datalist id="dcg">${S.cargos.map(g=>`<option value="${esc(g)}">`).join("")}</datalist>`}
+
+function headerModal(f,pageIdx){
+  const isNew=!f,base=isNew?{grado:"",nombres:"",cc:"",codigo:"",unidad:"",anio:"",cargo:""}:hdrFor(f,pageIdx??0);
+  const pgs=f?paginate(f.notes):[];
+  const m=modal(`<h3>${isNew?"Apertura de folio":"Editar datos básicos"}</h3>${dls()}
+  <div class="grid2" style="margin-top:12px">${fld("h_grado","01. Grado",base.grado,'class="up" autocomplete="off"')}${fld("h_nom","02. Apellidos y nombres del evaluado",base.nombres,'class="up"')}
+  ${fld("h_cc","03. C.C.",base.cc,'inputmode="numeric" placeholder="1.106.892.460"')}${fld("h_cod","Código",base.codigo,'inputmode="numeric" placeholder="1.106.892.460"')}
+  ${fld("h_uni","04. Unidad u organización",base.unidad,'class="up"')}${fld("h_anio","05. Año / periodo",base.anio,'placeholder="2026-2027"')}</div>
+  <div class="fld" style="margin-top:12px">${fld("h_car","06. Cargo",base.cargo,'class="up"')}</div>
+  ${isNew?"":`<div class="sigbox"><h4>¿Dónde aplicar el cambio?</h4>
+   <label class="row"><input type="radio" name="sc" value="all" style="width:auto" ${pageIdx==null?"checked":""}> Todas las páginas</label>
+   <label class="row"><input type="radio" name="sc" value="some" style="width:auto" ${pageIdx!=null?"checked":""}> Solo páginas específicas</label>
+   <div class="row" id="pgs" style="margin-top:8px">${pgs.map((_,i)=>i%2===0?`<label class="chip"><input type="checkbox" class="pc" value="${i}" style="width:auto" ${pageIdx===i?"checked":""}> Página ${i+1}</label>`:"").join("")}</div><p class="hint">Solo las páginas 1, 3, 5… llevan los datos del evaluado; las pares solo llevan la tabla.</p></div>`}
+  <p class="hint">C.C. y Código son casillas separadas: escriba cada una como la necesite (con o sin puntos).</p>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="h0">Cancelar</button><button class="btn pri" id="h1">${isNew?"Abrir folio":"Guardar cambios"}</button></div>`);
+  $("#h0",m).onclick=m.close;
+  $("#h1",m).onclick=()=>{
+    const v={grado:$("#h_grado",m).value.trim().toUpperCase(),nombres:$("#h_nom",m).value.trim().toUpperCase(),cc:$("#h_cc",m).value.trim(),codigo:$("#h_cod",m).value.trim(),unidad:$("#h_uni",m).value.trim().toUpperCase(),anio:$("#h_anio",m).value.trim(),cargo:$("#h_car",m).value.trim().toUpperCase()};
+    if(!v.nombres||!v.anio){toast("Escriba al menos los apellidos y nombres y el periodo");return}
+    remember("grados",v.grado);
+    if(isNew){const nf={id:uid(),hdr:v,pageHdr:{},notes:[]};S.folios.push(nf);view={name:"folio",id:nf.id,tab:"edit"}}
+    else{const sc=($("input[name=sc]:checked",m)||{}).value;
+      if(sc==="some"){const sel=$$(".pc:checked",m).map(c=>+c.value);if(!sel.length){toast("Marque al menos una página");return}f.pageHdr=f.pageHdr||{};sel.forEach(i=>f.pageHdr[i]={...v})}
+      else{f.hdr=v;f.pageHdr={}}}
+    save();m.close();render();
+  };
+}
+function firmModal(){
+  const f=S.firm,m=modal(`<h3>Evaluador</h3>${dls()}<p class="hint">Estos datos se ponen solos en cada anotación nueva. Si los cambia, el cambio vale de ahí en adelante; las anotaciones anteriores conservan su evaluador.</p>
+  <div class="grid3" style="margin-top:10px">${fld("s_gr","Grado",f.grado,'class="up" list="dgr"')}${fld("s_nom","Apellidos y nombres",f.nombres,'class="up"')}${fld("s_car","Cargo (comandante directo)",f.cargo,'list="dcg" placeholder="Comandante de Compañía"')}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="a0">Cancelar</button><button class="btn pri" id="a1">Guardar</button></div>`);
+  $("#a0",m).onclick=m.close;
+  $("#a1",m).onclick=()=>{S.firm={grado:$("#s_gr",m).value.trim().toUpperCase(),nombres:$("#s_nom",m).value.trim().toUpperCase(),cargo:$("#s_car",m).value.trim()};remember("grados",S.firm.grado);remember("cargos",S.firm.cargo);save();m.close();render();toast("Evaluador actualizado desde la próxima anotación")}
+}
+
+/* ---- anotación ---- */
+const MES_L=MESES.map(m=>m.toLowerCase());
+const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const MAXD=(()=>{const d=new Date(TODAY);d.setDate(d.getDate()+5);return d})();
+const MIND=new Date(2025,0,1);
+const fechaLarga=d=>`${p2(d.getDate())} de ${MES_L[d.getMonth()]} de ${d.getFullYear()}`;
+const kindOf=l=>/\(%\)/.test(l)?"pct":/^Fecha/.test(l)?"date":/^Hora/.test(l)?"time":/^Mes y año/.test(l)?"month":"text";
+function fmtVal(kind,v){
+  if(kind==="date"){const [y,m,d]=v.split("-");return `${d} de ${MES_L[+m-1]} de ${y}`}
+  if(kind==="month"){const [y,m]=v.split("-");return `${MES_L[+m-1]} ${y}`}
+  if(kind==="pct"){const n=v.replace(/[^\d.,]/g,"");return n?n+" %":""}
+  return v}
+function noteModal(note){
+  const f=F(),isNew=!note,t0=new Date();
+  const mes0=p2(t0.getMonth()+1);
+  let cur=note?JSON.parse(JSON.stringify(note)):{id:uid(),cat:null,titulo:"",texto:"",labels:[],dia:p2(t0.getDate()),mes:mes0,anio:String(t0.getFullYear()),firm:{...S.firm},b:{ind:"",fac:"",subs:[]}};
+  if(note&&BLD[cur.cat]&&!cur.b)cur.b={ind:"",fac:"",subs:[]};
+  const m=modal(`<h3>${isNew?"Nueva anotación":"Editar anotación"}</h3>${dls()}
+  <div id="picker" ${isNew?"":"hidden"}><input id="q" placeholder="Buscar tipo de anotación… (vacaciones, permiso, concepto…)" style="margin:10px 0 0">
+   <div id="plist"></div></div>
+  <div id="ed" ${isNew?"hidden":""}>
+   <div class="sigbox"><h4>Fecha de la anotación</h4><div class="datebox"><button type="button" class="btn dbtn" id="dbtn" aria-haspopup="dialog"><span id="dtxt"></span><span>▾</span></button><div class="cal" id="cal" hidden></div></div>
+   <input type="hidden" id="n_d"><input type="hidden" id="n_m"><input type="hidden" id="n_a">
+   <p class="hint" id="limHint"></p>
+   <p class="hint" id="posHint"></p></div>
+   <div class="fld" style="margin-top:10px"><label for="n_t">Título (sale en mayúsculas y negrilla, termina en dos puntos)</label><input id="n_t" class="up" style="font-weight:700"></div>
+   <div class="sigbox" id="bld" hidden><h4>Indicador y factor</h4><div class="pick" id="b_ind"></div>
+    <div class="fld" id="b_facw" style="margin-top:10px" hidden><label for="b_fac">Factor</label><select id="b_fac"></select></div>
+    <div id="b_subw" style="margin-top:10px" hidden><label class="hint" style="margin:0">Subfactores de la ética militar (marque uno o varios)</label><div class="list" id="b_subs"></div></div>
+    <p class="hint">El título se arma solo: tipo, indicador, factor y subfactor, todo en un solo párrafo.</p></div>
+   <div class="fld" style="margin-top:10px"><label for="n_x">Texto de la anotación (todo se puede editar)</label><textarea id="n_x" rows="8"></textarea>
+   <p class="hint">Una línea que empiece con «## » sale centrada y en negrilla. Donde diga XXX falta un dato.</p></div>
+   <div class="box" id="miss" hidden><h4>Datos por completar</h4><div id="mf"></div><p class="hint">Escriba o elija el dato (fechas con calendario). Con ∅ se deja en blanco a propósito.</p></div>
+   <div class="sigbox"><h4>Evaluador de esta anotación</h4><div class="grid3">${fld("g_gr","Grado",cur.firm.grado,'class="up" list="dgr"')}${fld("g_nom","Apellidos y nombres",cur.firm.nombres,'class="up"')}${fld("g_car","Cargo (comandante directo)",cur.firm.cargo,'list="dcg"')}</div>
+   <p class="hint">Cambiarlo aquí solo afecta a esta anotación. Para cambiarlo desde ahora para todas las nuevas, use «Evaluador».</p></div>
+   <div class="row" style="justify-content:space-between;margin-top:14px"><div class="row"><button class="btn sm" id="n_pl">Guardar como plantilla</button>${isNew?'<button class="btn sm" id="n_ch">Cambiar tipo</button>':""}</div><div class="row"><button class="btn" id="n_c">Cancelar</button><button class="btn pri" id="n_s">Guardar anotación</button></div></div></div>`,true);
+  const $m=s=>$(s,m),plist=$m("#plist"),ta=$m("#n_x");
+  $m("#n_d").value=cur.dia;$m("#n_m").value=cur.mes;$m("#n_a").value=cur.anio;
+  const orig=note?noteKey(note):null;
+  const okDate=dt=>dt>=MIND&&(dt<=MAXD||(orig!==null&&dt.getFullYear()*10000+(dt.getMonth()+1)*100+dt.getDate()===orig));
+  const lbl=()=>`${$m("#n_d").value} de ${MES_L[+$m("#n_m").value-1]} de ${$m("#n_a").value}`;
+  $m("#dtxt").textContent=lbl();
+  $m("#limHint").textContent=`Puede elegir cualquier fecha anterior a hoy y hasta 5 días después de hoy (máximo: ${fechaLarga(MAXD)}). Años disponibles: 2025 a 2200.`;
+  /* calendario propio */
+  let vy=+cur.anio,vm=+cur.mes-1;
+  const cal=$m("#cal");
+  function drawCal(){
+    const first=new Date(vy,vm,1),last=new Date(vy,vm+1,0),lead=first.getDay();
+    const mDis=i=>new Date(vy,i,1)>MAXD||new Date(vy,i+1,0)<MIND;
+    const prevOk=!(new Date(vy,vm,0)<MIND),nextOk=!(new Date(vy,vm+1,1)>MAXD);
+    let h=`<div class="ch"><button type="button" id="cp" ${prevOk?"":"disabled"} aria-label="Mes anterior">‹</button><select id="cm" aria-label="Mes">${MES_L.map((n,i)=>`<option value="${i}" ${i===vm?"selected":""} ${mDis(i)?"disabled":""}>${n}</option>`).join("")}</select><select id="cy" aria-label="Año">${Array.from({length:176},(_,i)=>2025+i).map(y=>`<option value="${y}" ${y===vy?"selected":""} ${y>MAXD.getFullYear()?"disabled":""}>${y}</option>`).join("")}</select><button type="button" id="cn" ${nextOk?"":"disabled"} aria-label="Mes siguiente">›</button></div>`;
+    h+=`<div class="wd">${["DO","LU","MA","MI","JU","VI","SA"].map(x=>`<span>${x}</span>`).join("")}</div><div class="dg">`;
+    for(let i=0;i<lead;i++)h+="<i></i>";
+    const sy=+$m("#n_a").value,sm=+$m("#n_m").value-1,sd=+$m("#n_d").value;
+    for(let d=1;d<=last.getDate();d++){const dt=new Date(vy,vm,d),dis=!okDate(dt),cl=[dt.getTime()===TODAY.getTime()?"tdy":"",(vy===sy&&vm===sm&&d===sd)?"sel":""].join(" ");
+      h+=`<button type="button" class="${cl}" data-day="${d}" ${dis?"disabled":""}>${d}</button>`}
+    h+=`</div><p class="lim">Hoy: ${fechaLarga(TODAY)}</p>`;
+    cal.innerHTML=h;
+    $m("#cp").onclick=()=>{vm--;if(vm<0){vm=11;vy--}drawCal()};
+    $m("#cn").onclick=()=>{vm++;if(vm>11){vm=0;vy++}drawCal()};
+    $m("#cm").onchange=e=>{vm=+e.target.value;drawCal()};
+    $m("#cy").onchange=e=>{vy=+e.target.value;while(vm>0&&new Date(vy,vm,1)>MAXD)vm--;drawCal()};
+    $$("[data-day]",cal).forEach(b=>b.onclick=()=>{const d=+b.dataset.day;$m("#n_d").value=p2(d);$m("#n_m").value=p2(vm+1);$m("#n_a").value=String(vy);$m("#dtxt").textContent=lbl();cal.hidden=true;posHint()});
+  }
+  $m("#dbtn").onclick=e=>{e.stopPropagation();if(cal.hidden){vy=+$m("#n_a").value;vm=+$m("#n_m").value-1;drawCal();cal.hidden=false}else cal.hidden=true};
+  m.addEventListener("mousedown",e=>{if(!cal.hidden&&!e.target.closest(".datebox"))cal.hidden=true});
+  /* posición cronológica */
+  function posHint(){
+    const d={dia:$m("#n_d").value,mes:$m("#n_m").value,anio:$m("#n_a").value},k=noteKey(d);
+    const others=f.notes.filter(n=>!note||n.id!==note.id),pos=others.filter(n=>noteKey(n)<=k).length+1,tot=others.length+1;
+    $m("#posHint").textContent=pos<tot?`Esta anotación se ubicará en el No. ${String(pos).padStart(2,"0")}, entre las que ya existen. El consecutivo se reorganiza solo.`:`Se agregará al final, con el No. ${String(pos).padStart(2,"0")}.`}
+  /* constructor indicador/factor */
+  function drawBld(){
+    const box=$m("#bld");if(!BLD[cur.cat]){box.hidden=true;return}
+    box.hidden=false;const b=cur.b=cur.b||{ind:"",fac:"",subs:[]};
+    $m("#b_ind").innerHTML=IND.map(x=>`<span class="chip ${b.ind===x.n?"on":""}" data-i="${esc(x.n)}">${x.n}</span>`).join("");
+    $$("[data-i]",m).forEach(c=>c.onclick=()=>{b.ind=c.dataset.i;b.fac="";b.subs=[];upd()});
+    const ind=IND.find(x=>x.n===b.ind),fw=$m("#b_facw");fw.hidden=!ind;
+    if(ind){const facs=ind.f||Object.keys(ind.sub);$m("#b_fac").innerHTML=`<option value="">Elija el factor…</option>`+facs.map(x=>`<option ${x===b.fac?"selected":""} value="${esc(x)}">${esc(x)}</option>`).join("");
+      $m("#b_fac").onchange=e=>{b.fac=e.target.value;b.subs=[];upd()}}
+    const sw=$m("#b_subw");sw.hidden=!(ind&&ind.sub&&b.fac);
+    if(!sw.hidden){$m("#b_subs").innerHTML=ind.sub[b.fac].map((t,i)=>`<label class="item" style="justify-content:flex-start"><input type="checkbox" data-s="${i}" style="width:auto" ${b.subs.includes(t)?"checked":""}><span>${esc(t)}</span></label>`).join("");
+      $$("[data-s]",m).forEach(c=>c.onchange=()=>{const t=ind.sub[b.fac][+c.dataset.s];b.subs=b.subs.filter(x=>x!==t);if(c.checked)b.subs.push(t);b.subs=ind.sub[b.fac].filter(x=>b.subs.includes(x));$m("#n_t").value=bldTitle(cur.cat,b)})}
+    $m("#n_t").value=bldTitle(cur.cat,b)}
+  const upd=()=>drawBld();
+  const setNote=(c,t,x,labels)=>{cur.cat=c;cur.titulo=t;cur.texto=x;cur.labels=labels||[];cur.b={ind:"",fac:"",subs:[]};$m("#picker").hidden=true;$m("#ed").hidden=false;$m("#n_t").value=t;ta.value=x;drawBld();drawMiss();posHint()};
+  function drawPick(){
+    const q=($m("#q").value||"").toLowerCase();let h="";
+    const match=(s)=>!q||s.toLowerCase().includes(q);
+    if(!q||"otra personalizada libre".includes(q))h+=`<div class="grp">Libre</div><div class="pick"><span class="chip on" data-k="free">✎ Otra anotación (personalizada)</span></div>`;
+    if(S.tpls.length){const l=S.tpls.filter(t=>match(t.titulo+" "+t.texto));if(l.length)h+=`<div class="grp">Mis plantillas</div><div class="pick">${l.map(t=>`<span class="chip" data-k="t:${t.id}">★ ${esc(t.titulo.replace(/[.:]+$/,""))} <b class="tx" data-tx="${t.id}" role="button" tabindex="0" title="Eliminar plantilla" aria-label="Eliminar plantilla">✕</b></span>`).join("")}</div>`}
+    GRUPOS.forEach(g=>{const l=CAT.filter(k=>k.g===g&&match(k.m+" "+k.t));if(l.length)h+=`<div class="grp">${g}</div><div class="pick">${l.map(k=>`<span class="chip" data-k="c:${k.id}">${esc(k.m)}</span>`).join("")}</div>`});
+    plist.innerHTML=h||'<p class="muted">Sin resultados. Use «Otra anotación (personalizada)».</p>';
+    $$("[data-tx]",plist).forEach(x=>{const del=e=>{e.stopPropagation();const t=S.tpls.find(y=>y.id===x.dataset.tx);if(!t)return;confirmBox(`¿Eliminar la plantilla «${t.titulo.replace(/[.:]+$/,"")}»? Las anotaciones que ya hizo con ella no se modifican.`,()=>{S.tpls=S.tpls.filter(y=>y.id!==t.id);save();drawPick();toast("Plantilla eliminada")},"Eliminar")};x.onclick=del;x.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")del(e)}});
+    $$(".chip[data-k]",plist).forEach(c=>c.onclick=()=>{const k=c.dataset.k;
+      if(k==="free")setNote("free","","",[]);
+      else if(k.startsWith("t:")){const t=S.tpls.find(x=>x.id===k.slice(2));setNote("tpl",t.titulo,t.texto,t.labels||[])}
+      else{const c2=CAT.find(x=>x.id===k.slice(2)),r=fromTpl(c2.x);setNote(c2.id,c2.t,r.text,r.labels)}});
+  }
+  /* datos por completar */
+  function occ(txt){const a=[];let r;OCC.lastIndex=0;while((r=OCC.exec(txt)))a.push({i:r.index,l:r[0].length});return a}
+  function ctx(txt,i){const w=txt.slice(Math.max(0,i-40),i).replace(/[“”"(),.:;]/g," ").trim().split(/\s+/).slice(-3).join(" ");return w||"Dato"}
+  function drawMiss(){
+    const tx=ta.value,o=occ(tx),box=$m("#miss");box.hidden=!o.length;if(!o.length){$m("#mf").innerHTML="";return}
+    const useL=cur.labels&&cur.labels.length===o.length;
+    $m("#mf").innerHTML=o.map((c,k)=>{const lab=useL?cur.labels[k]:ctx(tx,c.i),kd=useL?kindOf(lab):"text";
+      const type=kd==="date"?"date":kd==="time"?"time":kd==="month"?"month":"text";
+      const ex=kd==="pct"?'inputmode="decimal" placeholder="100"':/^Comando/.test(lab)?'list="dcmd" placeholder="XXX"':'placeholder="XXX"';
+      return `<div class="pl"><span>${esc(lab)}</span><input type="${type}" data-o="${k}" ${ex}><button class="btn sm" data-n="${k}" title="Dejar en blanco">∅</button></div>`}).join("");
+    const apply=(k,raw)=>{const t=ta.value,oo=occ(t);if(!oo[k])return;const useL2=cur.labels&&cur.labels.length===oo.length;
+      const val=raw===""?"":fmtVal(useL2?kindOf(cur.labels[k]):"text",raw);
+      ta.value=t.slice(0,oo[k].i)+val+t.slice(oo[k].i+oo[k].l);if(useL2)cur.labels.splice(k,1);else cur.labels=[];
+      if(!val)ta.value=ta.value.replace(/ {2,}/g," ").replace(/ ([,.;:])/g,"$1");drawMiss()};
+    $$("[data-o]",m).forEach(i=>{i.onchange=()=>{if(i.value.trim())apply(+i.dataset.o,i.value.trim())}});
+    $$("[data-n]",m).forEach(b=>b.onclick=()=>apply(+b.dataset.n,""));
+  }
+  ta.addEventListener("input",()=>{cur.labels=cur.labels&&cur.labels.length===occ(ta.value).length?cur.labels:[];drawMiss()});
+  $m("#q").oninput=drawPick;drawPick();
+  if(!isNew){$m("#n_t").value=cur.titulo;ta.value=cur.texto;drawBld();if(BLD[cur.cat])$m("#n_t").value=cur.titulo;drawMiss();posHint()}
+  const ch=$m("#n_ch");if(ch)ch.onclick=()=>{drawPick();$m("#picker").hidden=false;$m("#ed").hidden=true};
+  $m("#n_c").onclick=m.close;
+  const collect=()=>{cur.dia=$m("#n_d").value;cur.mes=$m("#n_m").value;cur.anio=$m("#n_a").value;cur.titulo=colon($m("#n_t").value.trim().toUpperCase());cur.texto=ta.value.replace(/\s+$/,"");
+    cur.firm={grado:$m("#g_gr").value.trim().toUpperCase(),nombres:$m("#g_nom").value.trim().toUpperCase(),cargo:$m("#g_car").value.trim()};};
+  $m("#n_s").onclick=()=>{collect();
+    const dt=new Date(+cur.anio,+cur.mes-1,+cur.dia);if(dt.getMonth()!==+cur.mes-1){toast("Esa fecha no existe (revise el día y el mes)");return}
+    if(!okDate(dt)){toast(dt<MIND?"La fecha no puede ser anterior al 2025":`La fecha no puede pasar de ${fechaLarga(MAXD)} (5 días después de hoy)`);return}
+    if(!cur.titulo&&!cur.texto){toast("Escriba el título o el texto");return}
+    remember("cargos",cur.firm.cargo);remember("grados",cur.firm.grado);
+    if(isNew)f.notes.push(cur);else{const i=f.notes.findIndex(n=>n.id===note.id);f.notes[i]=cur}
+    sortNotes(f);const pos=f.notes.findIndex(n=>n.id===cur.id)+1,late=pos<f.notes.length;
+    save();m.close();render();if(late)toast(`Anotación ubicada en el No. ${String(pos).padStart(2,"0")}; el consecutivo se reorganizó`)};
+  $m("#n_pl").onclick=()=>{collect();if(!cur.titulo){toast("Escriba un título para la plantilla");return}
+    S.tpls.push({id:uid(),titulo:cur.titulo,texto:cur.texto,labels:[...(cur.labels||[])]});save();toast("Plantilla guardada en «Mis plantillas»")};
+}
+function tplModal(onClose){
+  const draw=()=>{const l=S.tpls;$("#tl",m).innerHTML=l.map(t=>`<div class="item"><div class="t"><b>${esc(t.titulo)}</b><small>${esc(t.texto.replace(/\n/g," "))}</small></div><div class="row"><button class="btn sm" data-te="${t.id}">Editar</button><button class="btn danger sm" data-td="${t.id}">✕</button></div></div>`).join("")||'<p class="muted">Aún no hay plantillas. En una anotación pulse «Guardar como plantilla».</p>';
+    $$("[data-td]",m).forEach(b=>b.onclick=()=>{S.tpls=S.tpls.filter(t=>t.id!==b.dataset.td);save();draw()});
+    $$("[data-te]",m).forEach(b=>b.onclick=()=>{const t=S.tpls.find(x=>x.id===b.dataset.te);$("#te",m).hidden=false;$("#te_t",m).value=t.titulo;$("#te_x",m).value=t.texto;$("#te_s",m).onclick=()=>{t.titulo=$("#te_t",m).value.trim().toUpperCase();t.texto=$("#te_x",m).value;t.labels=[];save();$("#te",m).hidden=true;draw()}})};
+  const m=modal(`<h3>Mis plantillas</h3><p class="hint">Sus anotaciones guardadas. Aparecen en «Nueva anotación». Se incluyen en la copia de seguridad.</p><div class="list" id="tl" style="margin-top:10px"></div>
+  <div id="te" hidden class="sigbox"><div class="fld"><label for="te_t">Título</label><input id="te_t" class="up"></div><div class="fld" style="margin-top:8px"><label for="te_x">Texto</label><textarea id="te_x" rows="5"></textarea></div><div class="row" style="margin-top:8px"><button class="btn pri sm" id="te_s">Guardar cambios</button></div></div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="tc">Cerrar</button></div>`,true);
+  const c0=m.close;m.close=()=>{c0();if(onClose)onClose()};$("#tc",m).onclick=m.close;draw();
+}
+
+/* ---- traspaso de folios y bitácora ---- */
+function seal(str){let h1=0xdeadbeef,h2=0x41c6ce57;const k="FCD-26|"+str;for(let i=0;i<k.length;i++){const c=k.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function stamp(ts){const d=new Date(ts);return `${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`}
+function logs(){return S.log=S.log||[]}
+function fdesc(f){return `${f.hdr.grado} ${f.hdr.nombres} · ${f.hdr.anio||"Sin periodo"}`.trim()}
+function sendModal(f){
+  const m=modal(`<h3>Enviar folio</h3><p class="hint" style="margin:0 0 10px">${esc(fdesc(f))}. Usted conserva su copia. Quien lo reciba lo continúa como suyo.</p>
+  <div class="fld"><label for="s_de">Su nombre (quien envía)</label><input id="s_de" class="up" value="${esc(S.firm.nombres||"")}"></div>
+  <div class="fld" style="margin-top:10px"><label for="s_a">Quién lo recibe (nombre)</label><input id="s_a" class="up" placeholder="Apellidos y nombres"></div>
+  <div class="fld" style="margin-top:10px"><label for="s_mo">Motivo del envío</label><input id="s_mo" placeholder="Ej.: Traslado de evaluador, cambio de comando…"></div>
+  <p class="hint" id="s_e" style="color:#ff9fb3;min-height:20px"></p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="s0">Cancelar</button><button class="btn pri" id="s1">Generar archivo</button></div>`);
+  $("#s0",m).onclick=m.close;
+  $("#s1",m).onclick=()=>{const de=$("#s_de",m).value.trim().toUpperCase(),a=$("#s_a",m).value.trim().toUpperCase(),mo=$("#s_mo",m).value.trim();
+    if(!de||!a||!mo){$("#s_e",m).textContent="Complete su nombre, quién recibe y el motivo.";return}
+    const ts=Date.now();f.hist=f.hist||[];f.hist.push({t:"envio",ts,de,a,mo});
+    const cp=JSON.parse(JSON.stringify(f));delete cp.demo;delete cp.pdf;
+    const pl={app:"folio_cd",tipo:"traspaso",v:1,id:uid(),ts,de,a,mo,folio:cp};
+    pl.sello=seal(JSON.stringify(pl));
+    logs().push({id:uid(),t:"envio",ts,persona:a,yo:de,mo,folio:fdesc(f)});save();
+    const d=new Date(ts);saveBlob(new Blob([JSON.stringify(pl)],{type:"application/json"}),`FOLIO_${(f.hdr.nombres||"").replace(/[^A-Za-z0-9ÁÉÍÓÚÑ]+/g,"_").slice(0,30)}_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}.folio`);
+    m.close();toast("Folio enviado: archivo generado y registrado en la bitácora")};
+}
+function receiveModal(){
+  const m=modal(`<h3>Recibir folio</h3><p>Elija el archivo de folio (.folio) que le enviaron. Se agregará a su lista como un folio suyo y podrá continuar el trabajo donde quedó.</p>
+  <div class="row" style="margin:12px 0"><label class="btn pri" for="r_f">Elegir archivo</label><input type="file" id="r_f" accept=".folio,.json,application/json" hidden></div>
+  <div id="r_i"></div><div class="row" style="justify-content:flex-end"><button class="btn" id="r0">Cerrar</button></div>`);
+  $("#r0",m).onclick=m.close;
+  $("#r_f",m).onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(x){$("#r_i",m).innerHTML='<p class="hint" style="color:#ff9fb3">El archivo no es válido.</p>';return}
+    const sl=o&&o.sello;if(o)delete o.sello;
+    if(!o||o.app!=="folio_cd"||o.tipo!=="traspaso"||!o.folio||!o.folio.hdr||!sl||seal(JSON.stringify(o))!==sl){$("#r_i",m).innerHTML='<p class="hint" style="color:#ff9fb3">Este archivo no es un folio enviado desde este sistema, o fue modificado. No se puede recibir.</p>';return}
+    if(logs().some(l=>l.t==="recepcion"&&l.tid===o.id)){$("#r_i",m).innerHTML='<p class="hint" style="color:#ffd166">Este archivo ya fue recibido en este equipo.</p>';return}
+    const g=o.folio;
+    $("#r_i",m).innerHTML=`<div class="card" style="padding:12px;margin:8px 0"><b>${esc(fdesc(g))}</b><br><small>${g.notes.length} anotación(es)</small><br><br><small>Enviado por: <b>${esc(o.de)}</b><br>Fecha y hora: ${stamp(o.ts)}<br>Motivo: ${esc(o.mo)}<br>Dirigido a: ${esc(o.a)}</small></div>
+      <p class="hint">Las anotaciones ya hechas conservan su evaluador. Para las nuevas se usa el que tenga en «Evaluador»; revíselo después de recibir.</p>
+      <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn pri" id="r1">Recibir folio</button></div>`;
+    $("#r1",m).onclick=()=>{const nf=JSON.parse(JSON.stringify(g));nf.id=uid();delete nf.demo;delete nf.pdf;nf.hist=nf.hist||[];
+      const ts=Date.now(),yo=(S.firm.nombres||"").toUpperCase();nf.hist.push({t:"recepcion",ts,de:o.de,a:yo||o.a,mo:o.mo});
+      S.folios.push(nf);logs().push({id:uid(),t:"recepcion",ts,tid:o.id,persona:o.de,yo,mo:o.mo,folio:fdesc(nf)});save();
+      m.close();view={name:"folio",id:nf.id,tab:"edit"};render();toast("Folio recibido y registrado en la bitácora")}};r.readAsText(fl)};
+}
+function logModal(){
+  const L=logs().slice().sort((a,b)=>b.ts-a.ts);
+  const m=modal(`<h3>Bitácora de traspasos (${L.length})</h3><p class="hint" style="margin:0 0 10px">Registro de los folios que usted envió y recibió. Solo se guarda en este equipo y no sale en el Word.</p>
+  <div class="notes" style="max-height:60vh">${L.map(l=>`<div class="nrow" style="grid-template-columns:auto 1fr"><span class="no" style="${l.t==="envio"?"":"background:#8b5cf6;color:#fff"}">${l.t==="envio"?"ENVIADO":"RECIBIDO"}</span><div class="t"><b style="white-space:normal">${esc(l.folio)}</b><small>${stamp(l.ts)} · ${l.t==="envio"?"Para":"De"}: ${esc(l.persona)}${l.yo?` · ${l.t==="envio"?"Envía":"Recibe"}: ${esc(l.yo)}`:""}<br>Motivo: ${esc(l.mo)}</small></div></div>`).join("")||'<p class="muted">Aún no hay traspasos.</p>'}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="lc">Cerrar</button></div>`,true);
+  $("#lc",m).onclick=m.close;
+}
+/* ---- archivos (PDF) ---- */
+const IDB={db:null,open(){return new Promise((res,rej)=>{if(this.db)return res(this.db);const r=indexedDB.open("folio_cd_files",1);r.onupgradeneeded=()=>r.result.createObjectStore("pdfs");r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>rej(r.error)})},
+ async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("pdfs",mode),rq=fn(t.objectStore("pdfs"));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+ get(k){return this.tx("readonly",s=>s.get(k))},put(k,v){return this.tx("readwrite",s=>s.put(v,k))},del(k){return this.tx("readwrite",s=>s.delete(k))}};
+function pdfCardHtml(f){const p=f.pdf;return `<div class="card tilt"><h3>Soporte firmado (PDF)</h3><div class="z">${p?`<b>${esc(p.name)}</b><br><span class="muted">${(p.size/1048576).toFixed(2)} MB · cargado ${stamp(p.ts)}</span><div class="row" style="margin-top:10px"><button class="btn sm" id="pv">Ver</button><button class="btn sm" id="pd">Descargar</button><label class="btn sm" for="pf">Reemplazar</label><button class="btn sm danger" id="px">Quitar</button></div>`:`<span class="warn">Sin soporte cargado.</span><div class="muted" style="margin:4px 0 10px">Cuando el folio esté firmado y escaneado, cárguelo aquí en PDF como respaldo.</div><label class="btn pri sm" for="pf">Cargar PDF firmado</label>`}<input type="file" id="pf" accept="application/pdf,.pdf" hidden></div></div>`}
+function bindPdf(f){const inp=$("#pf");if(!inp)return;
+  inp.onchange=e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;
+    if(!/\.pdf$/i.test(fl.name)&&fl.type!=="application/pdf"){toast("El archivo debe ser un PDF");return}
+    if(fl.size>30*1048576){toast("El PDF pesa más de 30 MB. Reduzca el tamaño al escanear.");return}
+    const go=async()=>{try{const buf=await fl.arrayBuffer();if(new TextDecoder().decode(new Uint8Array(buf,0,5))!=="%PDF-"){toast("El archivo no parece un PDF válido");return}
+      const ts=Date.now();await IDB.put(f.id,{buf,name:fl.name,ts});f.pdf={name:fl.name,size:fl.size,ts};save();render();toast("PDF de soporte guardado")}catch(x){toast("No se pudo guardar el PDF (almacenamiento lleno o bloqueado)")}};
+    if(f.pdf)confirmBox(`Este folio ya tiene un PDF (${f.pdf.name}). Se reemplazará por el nuevo. ¿Continuar?`,go,"Reemplazar");else go()};
+  if(!f.pdf)return;
+  const get=async()=>{try{const r=await IDB.get(f.id);if(!r)toast("No se encontró el archivo. Cargue el PDF de nuevo.");return r}catch(x){toast("No se pudo leer el PDF");return null}};
+  $("#pv").onclick=async()=>{const r=await get();if(!r)return;const u=URL.createObjectURL(new Blob([r.buf],{type:"application/pdf"}));if(!window.open(u,"_blank"))toast("Permita las ventanas emergentes para ver el PDF");setTimeout(()=>URL.revokeObjectURL(u),120000)};
+  $("#pd").onclick=async()=>{const r=await get();if(r)saveBlob(new Blob([r.buf],{type:"application/pdf"}),r.name||"SOPORTE_FOLIO.pdf")};
+  $("#px").onclick=()=>confirmBox("¿Quitar el PDF de soporte de este folio?",async()=>{try{await IDB.del(f.id)}catch(x){}delete f.pdf;save();render();toast("PDF quitado")},"Quitar")}
+/* ---- salida y recordatorio de copia ---- */
+function doLogout(){ses.set(false);boot()}
+const lastBk=()=>{const t=+gv(LS_B);return t?stamp(t):"nunca"};
+function exitFlow(){if(gv(LS_Z)!=="1")return doLogout();
+  const m=modal(`<h3>Antes de salir</h3><p>Hizo cambios desde su última copia de seguridad (<b>${lastBk()}</b>). Le recomendamos crear una copia ahora para no perder su trabajo.</p><div class="row" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="x0">Cancelar</button><button class="btn danger" id="x2">Salir sin copia</button><button class="btn pri" id="x1">Crear copia y salir</button></div>`);
+  $("#x0",m).onclick=m.close;
+  $("#x1",m).onclick=async()=>{const ok=await exportNow();m.close();if(ok)setTimeout(doLogout,500)};
+  $("#x2",m).onclick=()=>{m.close();const w=modal(`<h3>¿Salir sin copia de seguridad?</h3><p>Sus folios quedan guardados en este equipo y normalmente los verá al volver. Pero si este equipo pierde los datos del navegador (por ejemplo, al <b>borrar el historial o los datos del sitio</b>, cambiar de navegador o reinstalar Windows, o si el equipo se daña o se pierde), <b>sus folios y sus PDF de soporte se perderían y no se podrían recuperar</b>.</p><p>Una copia de seguridad le permite recuperarlos.</p><div class="row" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn pri" id="y1">Crear copia y salir</button><button class="btn danger" id="y2">Entiendo, salir sin copia</button></div>`);
+    $("#y1",w).onclick=async()=>{const ok=await exportNow();w.close();if(ok)setTimeout(doLogout,500)};
+    $("#y2",w).onclick=()=>{w.close();doLogout()}}}
+let reminded=false;
+function remindBackup(){if(reminded)return;const t=+gv(LS_B)||0;if(gv(LS_Z)!=="1"||(t&&Date.now()-t<=7*864e5))return;reminded=true;
+  const m=modal(`<h3>Recordatorio de copia de seguridad</h3><p>Su última copia fue: <b>${lastBk()}</b>. Sus folios se guardan solo en este equipo; una copia de seguridad le permite recuperarlos si algo falla.</p><div class="row" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="z0">Recordármelo después</button><button class="btn pri" id="z1">Crear copia ahora</button></div>`);
+  $("#z0",m).onclick=m.close;$("#z1",m).onclick=async()=>{await exportNow();m.close()}}
+addEventListener("beforeunload",e=>{if(gv(LS_Z)==="1"&&!$("#bOut").hidden){e.preventDefault();e.returnValue=""}});
+/* ---- instalación (PWA) ---- */
+let instEv=null;const INST=["#bInst","#a_inst","#l_inst"];
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;INST.forEach(x=>{$(x).hidden=false})});
+addEventListener("appinstalled",()=>{instEv=null;INST.forEach(x=>{$(x).hidden=true});toast("Aplicación instalada")});
+INST.forEach(x=>{$(x).onclick=()=>{if(instEv){instEv.prompt();instEv=null;INST.forEach(y=>{$(y).hidden=true})}}});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+function backupModal(){
+  const m=modal(`<h3>Copia de seguridad</h3><p>Todo queda guardado solo en este dispositivo. Para pasar su trabajo de un equipo a otro, exporte la copia aquí e impórtela en el otro. La copia incluye los PDF de soporte.</p>
+  <p class="hint">Última copia: <b>${lastBk()}</b></p>
+  <div class="row" style="margin:12px 0"><button class="btn pri" id="bx">Exportar copia</button><label class="btn" for="bi">Importar copia</label><input type="file" id="bi" accept=".json,application/json" hidden></div>
+  <p class="hint">Al importar, la copia reemplaza los datos de este equipo. Antes se guarda una copia automática de lo que había.</p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="bc">Cerrar</button></div>`);
+  $("#bc",m).onclick=m.close;
+  $("#bx",m).onclick=async()=>{await exportNow();m.close()};
+  $("#bi",m).onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(x){toast("El archivo no es una copia válida");return}
+    if(!o||o.app!=="folio_cd"||!o.datos||!o.datos.folios){toast("El archivo no es una copia de este programa");return}
+    const fe=(o.fecha||"").slice(0,16).replace("T"," ");
+    m.close();confirmBox(`Esto reemplazará los datos de este equipo con la copia del ${fe}. ¿Continuar?`,async()=>{
+      try{localStorage.setItem(LS+"_prev",JSON.stringify(S))}catch(x){}
+      S=o.datos;
+      for(const f of S.folios){if(f.pdf){const t=o.pdfs&&o.pdfs[f.id];if(t){try{await IDB.put(f.id,{buf:unb64(t),name:f.pdf.name,ts:f.pdf.ts})}catch(x){delete f.pdf}}else delete f.pdf}}
+      if(+S.ls)sv(LS_S,String(Math.max(+gv(LS_S)||0,+S.ls)));
+      view={name:"home"};save();markBackup();render();toast("Copia importada")},"Importar")};r.readAsText(fl)};
+}
+function saveBlob(b,name){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ============ descarga Word ============ */
+function pending(f){const o=[];f.notes.forEach((n,i)=>{const c=(n.texto.match(OCC)||[]).length;if(c)o.push({n,i,c})});return o}
+function downloadWord(f){
+  const p=pending(f);
+  if(!p.length)return doDownload(f);
+  const m=modal(`<h3>Datos por completar</h3><p>Hay anotaciones con datos sin llenar (XXX). Si descarga así, esas casillas salen <b>en blanco</b>.</p>
+  <div class="list">${p.map(x=>`<div class="item"><div class="t"><b>Anotación No. ${String(x.i+1).padStart(2,"0")} · ${esc(x.n.titulo)}</b><small>${x.c} dato(s) sin llenar</small></div><button class="btn sm" data-g="${x.n.id}">Corregir</button></div>`).join("")}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn pri" id="d0">Volver a corregir</button><button class="btn" id="d1">Descargar de todos modos</button></div>`,true);
+  $("#d0",m).onclick=m.close;$("#d1",m).onclick=()=>{m.close();doDownload(f)};
+  $$("[data-g]",m).forEach(b=>b.onclick=()=>{m.close();noteModal(f.notes.find(n=>n.id===b.dataset.g))});
+}
+/* ---- .docx real (sin librerías) ---- */
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1;t.push(c>>>0)}return t})();
+function crc32(b){let c=-1;for(let i=0;i<b.length;i++)c=(c>>>8)^CT[(c^b[i])&255];return(c^-1)>>>0}
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  files.forEach(f=>{const nm=enc.encode(f.name),d=enc.encode(f.data),crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(h.buffer,nm,d);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cd.push(c.buffer,nm);off+=30+nm.length+d.length});
+  let cdl=0;cd.forEach(x=>cdl+=x.byteLength);
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e.buffer],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+const WX=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const wr=(t,o={})=>`<w:r><w:rPr>${o.b?"<w:b/>":""}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${WX(t)}</w:t></w:r>`;
+const wp=(runs,o={})=>`<w:p><w:pPr>${o.pb?"<w:pageBreakBefore/>":""}${o.top?'<w:pBdr><w:top w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:pBdr>':""}<w:spacing w:before="${o.bef||0}" w:after="${o.aft||0}"${o.exact?` w:line="${o.exact}" w:lineRule="exact"`:""}/>${o.ind?`<w:ind w:left="${o.ind}" w:right="${o.ind}"/>`:""}<w:jc w:val="${o.jc||"left"}"/></w:pPr>${runs}</w:p>`;
+const gap=()=>wp("",{exact:30});
+function wc(w,paras,o={}){
+  const B=o.b||{};const bd=k=>B[k]===false?`<w:${k} w:val="nil"/>`:`<w:${k} w:val="single" w:sz="6" w:space="0" w:color="000000"/>`;
+  return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:""}${o.vm?(o.vm==="r"?'<w:vMerge w:val="restart"/>':"<w:vMerge/>"):""}<w:tcBorders>${bd("top")}${bd("left")}${bd("bottom")}${bd("right")}</w:tcBorders>${o.va?`<w:vAlign w:val="${o.va}"/>`:""}</w:tcPr>${paras||wp("")}</w:tc>`}
+const wtr=(cells,h)=>`<w:tr><w:trPr><w:cantSplit/>${h?`<w:trHeight w:val="${h}" w:hRule="atLeast"/>`:""}</w:trPr>${cells}</w:tr>`;
+const wtbl=(grid,rows)=>`<w:tbl><w:tblPr><w:tblW w:w="${grid.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid.map(g=>`<w:gridCol w:w="${g}"/>`).join("")}</w:tblGrid>${rows}</w:tbl>`;
+function wNote(n,idx){
+  const blank=t=>t.replace(OCC,"").replace(/ {2,}/g," ").replace(/ ([,.;:])/g,"$1");
+  let ps=n.texto.split("\n").filter(p=>p.trim()!==""),out="",first=true;
+  ps.forEach(p=>{if(p.startsWith("## ")){out+=wp(wr(p.slice(3),{b:1}),{jc:"center",bef:140,aft:100});first=false;return}
+    out+=wp((first?wr(n.titulo+" ",{b:1}):"")+wr(blank(p)),{jc:"both",aft:80});first=false});
+  if(!ps.length)out=wp(wr(n.titulo,{b:1}),{aft:80});
+  const f=n.firm||{};
+  out+=wp(wr(((f.grado||"")+" "+(f.nombres||"")).trim().toUpperCase(),{sz:19}),{jc:"center",bef:520});
+  out+=wp(wr(f.cargo||"",{sz:19}),{jc:"center",top:1,ind:1500,aft:200});
+  return out}
+function docxBody(f){
+  const pgs=paginate(f.notes),W=[560,560,560,6500,560,560,1470],NB={top:false,bottom:false};
+  const ctr=(t,o={})=>wp(wr(t,{b:o.b,sz:o.sz||16}),{jc:"center"});
+  let b="";
+  pgs.forEach((pg,i)=>{const h=hdrFor(f,i),full=i%2===0;
+    b+=wp("",{pb:i>0,exact:20});
+    if(full){
+    b+=wtbl([10770],wtr(wc(10770,wp(wr("FOLIO CONTROL DISCIPLINARIO",{b:1,sz:28}),{jc:"center",bef:200,aft:200}))));
+    b+=wp(wr("IDENTIFICACIÓN DEL EVALUADO",{b:1,sz:18}),{jc:"center",bef:100,aft:20});
+    const lab=(t,v,bold)=>wp(wr(t,{b:1,sz:14}),{})+wp(wr(v,{b:bold,sz:22}),{jc:"center"});
+    b+=wtbl([1100,7570,2100],wtr(wc(1100,lab("01. GRADO",h.grado))+wc(7570,lab("02. APELLIDOS Y NOMBRES DEL EVALUADO",h.nombres,1))+wc(2100,wp(wr("03. CC.  ",{b:1,sz:14})+wr(h.cc,{sz:18}),{bef:20})+wp(wr("CÓDIGO  ",{b:1,sz:14})+wr(h.codigo,{sz:18}),{bef:60}))));
+    b+=gap();
+    b+=wtbl([3700,2300,4770],wtr(wc(3700,lab("04. UNIDAD U ORGANIZACIÓN",h.unidad))+wc(2300,lab("05. AÑO",h.anio))+wc(4770,lab("06. CARGO",h.cargo))));
+    b+=gap();
+    b+=wtbl([10770],wtr(wc(10770,wp(wr("REGISTRO ACTUACIONES Y DESEMPEÑOS SIGNIFICATIVOS",{b:1,sz:18}),{jc:"center",bef:30,aft:30}))));
+    b+=gap();}
+    let rows=wtr(wc(1680,wp(wr("7. FECHA",{b:1,sz:15})),{span:3})+wc(6500,wp(wr("08.   ANOTACIONES Y CONCEPTOS",{b:1,sz:16}),{jc:"center",bef:140}),{vm:"r",va:"center"})+wc(2590,wp(wr("09. ENTERADO – NOTIFICADO",{b:1,sz:15}),{jc:"center"})+wp(wr("RECLAMO (SI ES DEL CASO)",{b:1,sz:15}),{jc:"center"}),{span:3}));
+    rows+=wtr(["No.","DÍA","MES"].map(t=>wc(560,ctr(t,{b:1,sz:15}))).join("")+wc(6500,"",{vm:"c"})+["DÍA","MES"].map(t=>wc(560,ctr(t,{b:1,sz:15}))).join("")+wc(1470,ctr("FIRMA",{b:1,sz:15})));
+    pg.notes.forEach(n=>{const k=f.notes.indexOf(n)+1,e=S.opts.ent;
+      const c=t=>wc(560,wp(wr(t,{sz:20}),{jc:"center"}),{b:NB});
+      const en=t=>wc(560,wp(wr(t,{sz:20}),{jc:"center",aft:440}),{b:NB,va:"bottom"}); /* alineado con el nombre del evaluador */
+      rows+=wtr(c(String(k).padStart(2,"0"))+c(n.dia)+c(n.mes)+wc(6500,wNote(n,k),{b:NB})+en(e?n.dia:"")+en(e?n.mes:"")+wc(1470,"",{b:NB}))});
+    const fill=Math.max(0,(full?12000:15000)-pg.used*240);
+    rows+=wtr(W.map(w=>wc(w,"",{b:{top:false}})).join(""),fill);
+    b+=wtbl(W,rows);
+  });
+  return b}
+function doDownload(f){
+  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const hf=(tag)=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:${tag} ${NS}>${wp(wr("RESTRINGIDO",{b:1,sz:22}),{jc:"center"})}</w:${tag}>`;
+  const files=[
+   {name:"[Content_Types].xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`},
+   {name:"_rels/.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`},
+   {name:"word/_rels/document.xml.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`},
+   {name:"word/styles.xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="es-CO"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`},
+   {name:"word/header1.xml",data:hf("hdr")},{name:"word/footer1.xml",data:hf("ftr")},
+   {name:"word/document.xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${docxBody(f)}${wp("",{exact:20})}<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:footerReference w:type="default" r:id="rId3"/><w:pgSz w:w="12240" w:h="18720" w:code="14"/><w:pgMar w:top="1100" w:right="680" w:bottom="1100" w:left="794" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`}];
+  const h=f.hdr,fn=`FOLIO_${(h.cc||h.nombres||"").replace(/[^\w]+/g,"_")}_${(h.anio||"").replace(/[^\w]+/g,"_")}.docx`;
+  saveBlob(zipStore(files),fn);toast("Word descargado: "+fn);
+}
+
+/* ============ arranque ============ */
+$("#goHome").onclick=()=>{view={name:"home"};render()};
+$("#bFirm").onclick=firmModal;$("#bBak").onclick=backupModal;$("#bLog").onclick=logModal;
+/*ED25519*/
+const ED=(()=>{
+const M64=(1n<<64n)-1n;
+const rotr=(x,n)=>((x>>n)|(x<<(64n-n)))&M64;
+const isqrt=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);while(true){const y=(x+n/x)>>1n;if(y>=x)return x;x=y}};
+const icbrt=n=>{let x=1n<<BigInt(Math.ceil(n.toString(2).length/3)+1);while(true){const y=(2n*x+n/(x*x))/3n;if(y>=x)return x;x=y}};
+const primes=[];for(let i=2;primes.length<80;i++){let ok=1;for(let j=2;j*j<=i;j++)if(i%j==0){ok=0;break}if(ok)primes.push(i)}
+const K=primes.map(p=>icbrt(BigInt(p)<<192n)&M64);
+const H0=primes.slice(0,8).map(p=>isqrt(BigInt(p)<<128n)&M64);
+function sha512(msg){
+ const l=msg.length,tot=((l+17+127)>>7)<<7,buf=new Uint8Array(tot);buf.set(msg);buf[l]=0x80;
+ const bits=BigInt(l)*8n;for(let i=0;i<16;i++)buf[tot-1-i]=Number((bits>>BigInt(8*i))&255n);
+ let h=H0.slice();const w=new Array(80);
+ for(let o=0;o<tot;o+=128){
+  for(let i=0;i<16;i++){let v=0n;for(let j=0;j<8;j++)v=(v<<8n)|BigInt(buf[o+i*8+j]);w[i]=v}
+  for(let i=16;i<80;i++){const a=w[i-15],b=w[i-2];const s0=rotr(a,1n)^rotr(a,8n)^(a>>7n),s1=rotr(b,19n)^rotr(b,61n)^(b>>6n);w[i]=(w[i-16]+s0+w[i-7]+s1)&M64}
+  let [a,b,c,d,e,f,g,hh]=h;
+  for(let i=0;i<80;i++){const S1=rotr(e,14n)^rotr(e,18n)^rotr(e,41n),ch=(e&f)^((~e&M64)&g),t1=(hh+S1+ch+K[i]+w[i])&M64;
+   const S0=rotr(a,28n)^rotr(a,34n)^rotr(a,39n),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)&M64;
+   hh=g;g=f;f=e;e=(d+t1)&M64;d=c;c=b;b=a;a=(t1+t2)&M64}
+  h=[a,b,c,d,e,f,g,hh].map((v,i)=>(h[i]+v)&M64)}
+ const out=new Uint8Array(64);h.forEach((v,i)=>{for(let j=0;j<8;j++)out[i*8+j]=Number((v>>BigInt(56-8*j))&255n)});return out}
+const P=(1n<<255n)-19n,L=(1n<<252n)+27742317777372353535851937790883648493n;
+const mod=(a,m=P)=>{const r=a%m;return r>=0n?r:r+m};
+const pw=(b,e,m=P)=>{let r=1n;b=mod(b,m);while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+const inv=a=>pw(a,P-2n);
+const D=mod(-121665n*inv(121666n)),I=pw(2n,(P-1n)/4n);
+function rx(y,s){const y2=y*y%P,x2=mod((y2-1n)*inv(D*y2+1n));let x=pw(x2,(P+3n)/8n);if(mod(x*x-x2)!==0n)x=x*I%P;if(mod(x*x-x2)!==0n)throw new Error("pt");if((x&1n)!==BigInt(s))x=P-x;return x}
+const add=(p,q)=>{const A=mod((p[1]-p[0])*(q[1]-q[0])),B=mod((p[1]+p[0])*(q[1]+q[0])),C=mod(p[3]*2n*D*q[3]),Dd=mod(p[2]*2n*q[2]),E=B-A,F=Dd-C,G=Dd+C,Hh=B+A;return[mod(E*F),mod(G*Hh),mod(F*G),mod(E*Hh)]};
+const ZERO=[0n,1n,1n,0n];
+const mul=(p,k)=>{let r=ZERO,q=p;while(k>0n){if(k&1n)r=add(r,q);q=add(q,q);k>>=1n}return r};
+const By=mod(4n*inv(5n)),Bx=rx(By,0),B=[Bx,By,1n,mod(Bx*By)];
+const le=b=>{let v=0n;for(let i=b.length-1;i>=0;i--)v=(v<<8n)|BigInt(b[i]);return v};
+const tob=(v,n)=>{const o=new Uint8Array(n);for(let i=0;i<n;i++){o[i]=Number(v&255n);v>>=8n}return o};
+const enc=p=>{const zi=inv(p[2]),x=mod(p[0]*zi),y=mod(p[1]*zi),o=tob(y,32);o[31]|=Number(x&1n)<<7;return o};
+const dec=b=>{const c=Uint8Array.from(b);const s=c[31]>>7;c[31]&=127;const y=le(c);if(y>=P)throw new Error("pt");const x=rx(y,s);return[x,y,1n,mod(x*y)]};
+const cat=(...a)=>{const n=a.reduce((s,x)=>s+x.length,0),o=new Uint8Array(n);let i=0;for(const x of a){o.set(x,i);i+=x.length}return o};
+function exp(seed){const h=sha512(seed),a=h.slice(0,32);a[0]&=248;a[31]&=127;a[31]|=64;return{a:le(a),pre:h.slice(32)}}
+const pub=seed=>enc(mul(B,exp(seed).a));
+function sign(seed,msg){const{a,pre}=exp(seed),A=enc(mul(B,a)),r=mod(le(sha512(cat(pre,msg))),L),R=enc(mul(B,r)),k=mod(le(sha512(cat(R,A,msg))),L);return cat(R,tob(mod(r+k*a,L),32))}
+function verify(pk,msg,sig){try{if(sig.length!==64)return false;const R=dec(sig.slice(0,32)),A=dec(pk),S=le(sig.slice(32));if(S>=L)return false;const k=mod(le(sha512(cat(sig.slice(0,32),pk,msg))),L),l=mul(B,S),r=add(R,mul(A,k));return mod(l[0]*r[2]-r[0]*l[2])===0n&&mod(l[1]*r[2]-r[1]*l[2])===0n}catch(e){return false}}
+return{sha512,pub,sign,verify}})();
+
+/*LIC*/
+const B32="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function b32e(u){let bits=0,val=0,o="";for(const b of u){val=(val<<8)|b;bits+=8;while(bits>=5){o+=B32[(val>>>(bits-5))&31];bits-=5}val&=(1<<bits)-1}if(bits>0)o+=B32[(val<<(5-bits))&31];return o}
+function b32d(s){s=String(s).toUpperCase().replace(/O/g,"0").replace(/[IL]/g,"1").replace(/[^0-9A-Z]/g,"");let bits=0,val=0;const o=[];for(const ch of s){const i=B32.indexOf(ch);if(i<0)return null;val=(val<<5)|i;bits+=5;if(bits>=8){o.push((val>>>(bits-8))&255);bits-=8;val&=(1<<bits)-1}}return Uint8Array.from(o)}
+const dayNum=(y,m,d)=>Math.floor(Date.UTC(y,m,d)/864e5)-18262;
+const dayFromMs=ms=>{const d=new Date(ms);return dayNum(d.getFullYear(),d.getMonth(),d.getDate())};
+const dayDate=n=>new Date((n+18262)*864e5);
+const fmtDay=n=>{const d=dayDate(n);return String(d.getUTCDate()).padStart(2,"0")+"/"+String(d.getUTCMonth()+1).padStart(2,"0")+"/"+d.getUTCFullYear()};
+function addMonths(n,m){const d=dayDate(n);let y=d.getUTCFullYear(),mo=d.getUTCMonth()+m;const dd=d.getUTCDate();y+=Math.floor(mo/12);mo=((mo%12)+12)%12;const dim=new Date(Date.UTC(y,mo+1,0)).getUTCDate();return dayNum(y,mo,Math.min(dd,dim))}
+const fmtDev=c=>c.slice(0,4)+"-"+c.slice(4);
+function parseKey(text){const by=b32d(text);if(!by||by.length<10+64)return null;const msg=by.slice(0,by.length-64),sig=by.slice(by.length-64);
+ if(!ED.verify(PUBK,msg,sig))return null;const t=msg[0],dev=b32e(msg.slice(1,6));
+ if(t===3&&msg.length>=14){const nl=msg[13];return{t:1,dev,issue:msg[6]|(msg[7]<<8),start:msg[8]|(msg[9]<<8),exp:msg[10]|(msg[11]<<8),months:msg[12],name:new TextDecoder().decode(msg.slice(14,14+nl))}}
+ if(t===2)return{t:2,dev,day:msg[6]|(msg[7]<<8)};return null}
+function fmtKey(u){return b32e(u).match(/.{1,5}/g).join("-")}
+
+/* ---- licencia ---- */
+const PUBK=Uint8Array.from("1f4360ea71eebdfc740765c6e6f9539374611402f2883098000aeafef137587f".match(/../g).map(h=>parseInt(h,16)));
+const BUILD_CLIENT=null;const GRACE=5,WA="573104183149";
+const LS_L="folio_cd_lic",LS_A="folio_cd_acc",LS_D="folio_cd_dev",LS_S="folio_cd_ls",LS_F="folio_cd_floor",LS_B="folio_cd_lb",LS_Z="folio_cd_dirty";
+function markBackup(){sv(LS_B,String(Date.now()));sv(LS_Z,null)}
+const effDay=()=>Math.max(dayFromMs(effNow()),+gv(LS_F)||0);
+function gv(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return window["__"+k]||null}
+function sv(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}window["__"+k]=v}
+function devCode(){let c=gv(LS_D);if(!/^[0-9A-Z]{8}$/.test(c||"")){c=b32e(crypto.getRandomValues(new Uint8Array(5)));sv(LS_D,c)}return c}
+function effNow(){const n=Date.now(),l=+gv(LS_S)||0,e=Math.max(n,l);if(e!==l)sv(LS_S,String(e));return e}
+function licStatus(){const k=gv(LS_L);if(!k)return{st:"none"};const r=parseKey(k);if(!r||r.t!==1||r.dev!==devCode())return{st:"bad"};
+  const left=r.exp-effDay();if(left>=0)return{st:"ok",left,exp:r.exp,name:r.name};
+  const over=-left;if(over<=GRACE)return{st:"grace",left:GRACE-over,exp:r.exp,name:r.name};return{st:"expired",exp:r.exp,name:r.name}}
+function hashPw(salt,pw){let h=ED.sha512(new TextEncoder().encode(salt+"|"+pw));for(let i=0;i<300;i++)h=ED.sha512(h);return b32e(h)}
+function acc(){try{return JSON.parse(gv(LS_A)||"null")}catch(e){return null}}
+const hasAcc=()=>{const a=acc();return !!(a&&a.u&&a.h)};
+let fails=0,lockUntil=0;
+const ses={get(){try{return sessionStorage.getItem("folio_cd_ses")==="1"}catch(e){return window.__ses===true}},set(v){try{v?sessionStorage.setItem("folio_cd_ses","1"):sessionStorage.removeItem("folio_cd_ses")}catch(e){window.__ses=v}}};
+function b64(buf){const u=new Uint8Array(buf);let t="";for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t)}
+function unb64(t){const x=atob(t),u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u.buffer}
+async function exportNow(){try{const d=new Date(),pdfs={};
+  for(const f of S.folios){if(f.pdf){try{const r=await IDB.get(f.id);if(r)pdfs[f.id]=b64(r.buf)}catch(e){}}}
+  saveBlob(new Blob([JSON.stringify({app:"folio_cd",v:2,fecha:d.toISOString(),datos:S,pdfs})],{type:"application/json"}),`COPIA_FOLIO_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}.json`);
+  markBackup();toast("Copia exportada");return true}catch(e){toast("No se pudo crear la copia");return false}}
+function lock(on){document.querySelector("main").inert=on;document.querySelector("header.top").inert=on}
+function showAct(mode){
+  const A=$("#act");A.dataset.m=mode;$("#layer").innerHTML="";$("#login").hidden=true;$("#bOut").hidden=true;$("#uTag").hidden=true;$("#lTag").hidden=true;lock(true);
+  const st=$("#stage3");if(!st.innerHTML)st.innerHTML=$("#stage").innerHTML;
+  const T={act:["Activación","Active su licencia","Para usar el sistema necesita una licencia. Copie el código de este equipo y envíelo al proveedor; él le entregará una clave para pegar aquí."],
+   venc:["Licencia vencida","Su licencia venció","Sus folios siguen guardados en este equipo. Puede exportar su copia de seguridad y, cuando renueve, pegar la clave nueva aquí y continuar donde quedó."],
+   reset:["Restablecer contraseña","Restablecer contraseña","Envíe el código de este equipo al proveedor y pegue aquí la clave de restablecimiento que le entregue. Sus folios no se borran."]}[mode];
+  $("#a_sub").textContent=T[0];$("#a_h").textContent=T[1];$("#a_p").textContent=T[2];$("#a_code").textContent=fmtDev(devCode());$("#a_key").value="";$("#a_err").textContent="";
+  $("#a_go").textContent=mode==="reset"?"Restablecer":"Activar";$("#a_exp").hidden=mode!=="venc";$("#a_back").hidden=mode!=="reset";
+  $("#a_cli").hidden=!BUILD_CLIENT;if(BUILD_CLIENT)$("#a_cli").textContent="Copia entregada a: "+BUILD_CLIENT;
+  const msg={act:"Hola, quiero activar mi licencia de Folio Control Disciplinario. Código de mi equipo: ",venc:"Hola, quiero renovar mi licencia de Folio Control Disciplinario. Código de mi equipo: ",reset:"Hola, necesito restablecer mi contraseña de Folio Control Disciplinario. Código de mi equipo: "}[mode]+fmtDev(devCode());
+  $("#a_wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);$("#a_wa").textContent=mode==="venc"?"Renovar por WhatsApp":"Escribir por WhatsApp";
+  A.hidden=false}
+$("#a_copy").onclick=()=>{const t=fmtDev(devCode());try{navigator.clipboard.writeText(t).then(()=>toast("Código copiado"),()=>toast(t))}catch(e){toast(t)}};
+$("#a_exp").onclick=exportNow;
+$("#a_back").onclick=()=>boot();
+$("#a_go").onclick=()=>{const A=$("#act"),mode=A.dataset.m,r=parseKey($("#a_key").value),err=m=>{$("#a_err").textContent=m};
+  if(!r)return err("La clave no es válida. Revise que la copió completa.");
+  if(r.dev!==devCode())return err("Esta clave es de otro equipo.");
+  if(mode==="reset"){if(r.t!==2)return err("Esta no es una clave de restablecimiento.");if(Math.abs(r.day-dayFromMs(effNow()))>3)return err("Esta clave de restablecimiento ya venció.");
+    sv(LS_A,null);ses.set(false);toast("Contraseña restablecida. Cree una nueva.");boot();return}
+  if(r.t!==1)return err("Esta no es una clave de licencia.");
+  if(dayFromMs(effNow())<r.issue-1)return err("La fecha de su equipo es anterior a la fecha de emisión de la clave. Corrija la fecha y la hora de su equipo e intente de nuevo.");
+  if(effDay()>r.exp+GRACE)return err("Esta clave ya está vencida.");
+  sv(LS_F,String(Math.max(+gv(LS_F)||0,r.issue-1)));sv(LS_L,fmtKey(b32d($("#a_key").value)));toast("Licencia activada hasta el "+fmtDay(r.exp));boot()};
+function tag(L){const t=$("#lTag");t.hidden=false;t.className=(L.st==="grace"||L.left<=7)?"w":"";
+  t.textContent=L.st==="grace"?"Licencia vencida · gracia: "+L.left+" día(s)":"Licencia hasta "+fmtDay(L.exp)}
+function enter(){const L=licStatus();$("#login").classList.add("out");setTimeout(()=>{$("#login").hidden=true},500);$("#bOut").hidden=false;$("#uTag").hidden=false;$("#uTag").textContent=(acc()||{}).u||"";tag(L);view={name:"home"};render();setTimeout(remindBackup,1500);
+  if(L.st==="grace")toast("Su licencia venció. Renueve en los próximos "+L.left+" día(s) para no perder el acceso.");else if(L.left<=7)toast("Su licencia vence en "+(L.left===0?"hoy":L.left+" día(s)")+". Contacte al proveedor para renovar.")}
+function showLogin(){const L=$("#login"),n=hasAcc();L.hidden=false;void L.offsetWidth;L.classList.remove("out");$("#bOut").hidden=true;$("#uTag").hidden=true;$("#lTag").hidden=true;
+  $("#l_u").value="";$("#l_p").value="";$("#l_p2").value="";$("#l_err").textContent="";$("#l_p2f").hidden=n;$("#l_forgot").hidden=!n;
+  $("#l_sub").textContent=n?"Acceso al sistema":"Cree su usuario";$("#l_go").textContent=n?"Ingresar":"Crear y entrar";
+  $("#l_p").autocomplete=n?"current-password":"new-password";$("#l_foot").textContent=(licStatus().name?"Licencia de "+licStatus().name:"");
+  setTimeout(()=>$("#l_u").focus(),300)}
+$("#l_forgot").onclick=()=>showAct("reset");
+$("#lform").addEventListener("submit",e=>{e.preventDefault();const E=m=>{$("#l_err").textContent=m};
+  const now=Date.now();if(now<lockUntil){E(`Demasiados intentos. Espere ${Math.ceil((lockUntil-now)/1000)} s.`);return}
+  const u=$("#l_u").value.trim(),pw=$("#l_p").value;
+  if(!hasAcc()){if(u.length<3)return E("El usuario debe tener al menos 3 caracteres.");if(pw.length<6)return E("La contraseña debe tener al menos 6 caracteres.");if(pw!==$("#l_p2").value)return E("Las contraseñas no coinciden.");
+    const salt=b32e(crypto.getRandomValues(new Uint8Array(8)));sv(LS_A,JSON.stringify({u,s:salt,h:hashPw(salt,pw)}));ses.set(true);E("");enter();return}
+  const a=acc();
+  if(u.toLowerCase()===a.u.toLowerCase()&&hashPw(a.s,pw)===a.h){fails=0;ses.set(true);E("");enter()}
+  else{fails++;const c=$("#lform");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+    if(fails>=5){lockUntil=Date.now()+60000;fails=0;E("Demasiados intentos. Espere 60 s.")}else E("Usuario o contraseña incorrectos");$("#l_p").value="";$("#l_p").focus()}});
+function boot(){const L=licStatus();
+  if(L.st==="none"||L.st==="bad")return showAct("act");
+  if(L.st==="expired")return showAct("venc");
+  $("#act").hidden=true;lock(false);
+  if(ses.get()&&hasAcc()){enter();$("#login").hidden=true}else showLogin()}
+setInterval(()=>{const L=licStatus();if(L.st==="expired"&&$("#act").hidden)showAct("venc");else if((L.st==="ok"||L.st==="grace")&&!$("#lTag").hidden)tag(L)},60000);
+$("#l_eye").onclick=()=>{const i=$("#l_p");i.type=i.type==="password"?"text":"password"};
+$("#bOut").onclick=exitFlow;
+(function(){const st=$("#stage"),lc=$("#lform"),L=$("#login");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  L.addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;st.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;
+    if(!matchMedia("(pointer:coarse)").matches){lc.style.setProperty("--ry",(x*10)+"deg");lc.style.setProperty("--rx",(-y*8)+"deg")}})})();
+load();
+boot();
+</script>
+</body>
+</html>
