@@ -125,7 +125,10 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 
 .paper td.nb{padding:0 4px;font-size:13.333px}.paper td.tx{padding:0 4.67px}
 .paper p{margin:0 0 5.33px}.paper p.c{margin:9.33px 0 6.67px}.paper p.c.nc{margin-top:0}
 .paper .sig{margin:34.67px 0 13.33px}.paper .sig .who,.paper .sig .cargo{font-size:12.67px;line-height:14.5px;min-height:14.5px}
-.paper .sig .line{width:53%}.paper td.en{padding-bottom:29px}
+.paper .sig .line{width:53%}
+.paper .ax1{text-align:center;font-weight:700;font-size:11px;margin:0}.paper .ax2{text-align:center;font-weight:700;font-size:15px;margin:0 0 4px}
+.paper .tt{font-weight:400;font-size:12px;padding:5px 0;margin-bottom:12px;line-height:1.3}.paper .tt span{font-size:11px}.paper .idt{font-size:14px}.paper .sec{font-weight:400}
+.paper .vl{min-height:20px}.paper td.en{padding-bottom:29px}
 /* modales */
 .ov{position:fixed;inset:0;z-index:50;background:#020611dd;backdrop-filter:blur(5px);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 14px 30px;perspective:1400px}
 .modal{width:min(760px,100%);animation:pop .28s cubic-bezier(.2,.9,.3,1.2);margin-top:3vh}
@@ -358,7 +361,7 @@ const memo=(s,l)=>{const r=fromTpl(s);return r};
 function seed(){
   const c=id=>CAT.find(k=>k.id===id);
   const mk=(id,d,m,txt)=>{const k=c(id),r=fromTpl(k.x);return{id:uid(),cat:id,titulo:k.t,texto:txt||r.text,labels:txt?[]:r.labels,dia:d,mes:m,firm:{grado:"SS",nombres:"EJEMPLO EVALUADOR UNO",cargo:"Comandante de Escuadra"}}};
-  const f={id:uid(),demo:true,hdr:{grado:"SLP",nombres:"APELLIDO APELLIDO NOMBRE (EJEMPLO)",cc:"1.000.000.000",codigo:"1.000.000.000",unidad:"BILAC",anio:"2024-2025",cargo:"FUSILERO"},pageHdr:{},
+  const f={id:uid(),demo:true,hdr:{grado:"SLP",arma:"",nombres:"APELLIDO APELLIDO NOMBRE (EJEMPLO)",cc:"1.000.000.000",codigo:"1.000.000.000",unidad:"BILAC",anio:"2024-2025",cargo:"FUSILERO"},pageHdr:{},
    notes:[mk("apertura","01","12","En la fecha se abre el presente folio de vida por nuevo lapso, del 01 de diciembre de 2024 al 30 de noviembre de 2025."),mk("registro","01","12"),
    mk("cpos","31","12","En la presente fecha se emite un concepto positivo al soldado profesional por la honradez que ha demostrado en el cargo que está desempeñando, demostrando su sentido de pertenecía por la institución y la unidad, de igual manera su comportamiento refleja los principios, valores y profesionalismo en cada una de las ordenes emitidas por sus superiores, cualidades incólumes en los hombres que conforman esta unidad."),mk("vac","15","06"),mk("tvac","15","07"),mk("permmb","12","03")]};
   return{folios:[f],firm:{grado:"SS",nombres:"EJEMPLO EVALUADOR UNO",cargo:"Comandante de Escuadra"},tpls:[],cargos:["Comandante de Compañía","Comandante de Escuadra","Comandante de Pelotón","Comandante de Batallón"],grados:["SLP","SLV","CABO TERCERO","CABO SEGUNDO","SARGENTO SEGUNDO","SARGENTO VICEPRIMERO","SUBTENIENTE","TENIENTE","CAPITÁN"],opts:{ent:true}};
@@ -380,7 +383,7 @@ function toast(m){const t=document.createElement("div");t.className="toast";t.te
 /* ============ motor de maquetación: medidas reales de Arial ============ */
 const AWR="278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584".split(" ").map(Number);
 const AWB="278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584".split(" ").map(Number);
-const PAGE_H=16520,LH=230,MINL=2,SAF=260,TWID=6360*0.985,H_FULL=2870,H_EVEN=640,A_FULL=PAGE_H-H_FULL,A_EVEN=PAGE_H-H_EVEN;
+const PAGE_H=16520,LH=230,MINL=2,SAF=200,TWID=6360*0.985,H_FULL=3400,H_EVEN=780,A_FULL=PAGE_H-H_FULL,A_EVEN=PAGE_H-H_EVEN;
 function cw(ch,b){const c=ch.charCodeAt(0);if(c>=32&&c<127)return(b?AWB:AWR)[c-32];
   if(ch==="–")return 556;if(ch==="—")return 1000;if(ch==="“"||ch==="”")return b?500:333;if(ch==="‘"||ch==="’")return b?278:222;
   const d=ch.normalize("NFD").charCodeAt(0);if(d>=32&&d<127)return(b?AWB:AWR)[d-32];return 556}
@@ -408,7 +411,7 @@ function layoutFolio(f,word){
   f.notes.forEach((n,ni)=>{
     const L=noteLines(n,word),S=sigH(n);let from=0,guard=0;
     while(guard++<500){
-      const s=cur.A-cur.used,rem=L.length-from,whole=chunkH(L,from,L.length)+S;
+      const s=cur.A-SAF-20*(cur.rows.length+1)-cur.used,rem=L.length-from,whole=chunkH(L,from,L.length)+S;
       if(whole<=s){cur.rows.push({n,ni,L,from,to:L.length,sig:true,first:from===0,S});cur.used+=whole;break}
       let k=0;for(let j=1;j<=rem;j++){if(chunkH(L,from,from+j)<=s)k=j;else break}
       k=Math.min(k,rem-MINL);
@@ -438,17 +441,18 @@ function pageHTML(f,i,pg,total,word){
   const rows=pg.rows.map(r=>{const nb=v=>`<td class="nb">${v}</td>`,e=r.sig&&ent;
     return `<tr>${nb(r.first?String(r.ni+1).padStart(2,"0"):"")}${nb(r.first?esc(r.n.dia):"")}${nb(r.first?esc(r.n.mes):"")}<td class="tx">${noteBody(r,word)}</td><td class="nb en">${e?esc(r.n.dia):""}</td><td class="nb en">${e?esc(r.n.mes):""}</td><td class="nb"></td></tr>`}).join("");
   const fr=`<tr class="fill"><td class="nb" style="height:${Math.max(0,pg.A-pg.used)/15}px">&nbsp;</td><td class="nb"></td><td class="nb"></td><td class="tx"></td><td class="nb"></td><td class="nb"></td><td class="nb"></td></tr>`;
-  const top=full?`<div class="tt">FOLIO CONTROL DISCIPLINARIO</div>
+  const top=full?`<div class="ax1">ANEXO “C”</div><div class="ax2">FORMULARIO “3”</div>
+<div class="tt">FOLIO DE VIDA<br><span>(ARTICULO 33 DEL DECRETO 1799 DE 2000)</span></div>
 <div class="idt">IDENTIFICACIÓN DEL EVALUADO</div>
-<table><tr><td style="width:70px"><span class="lb">01. GRADO</span><span class="vl">${esc(h.grado)}</span></td><td><span class="lb">02. APELLIDOS Y NOMBRES DEL EVALUADO</span><span class="vl nm">${esc(h.nombres)}</span></td><td style="width:200px"><span class="lb">03. CC.</span> <span class="iv">${esc(h.cc)}</span><br><span class="lb">CÓDIGO</span> <span class="iv">${esc(h.codigo)}</span></td></tr></table>
-<table><tr><td style="width:230px"><span class="lb">04. UNIDAD U ORGANIZACIÓN</span><span class="vl">${esc(h.unidad)}</span></td><td style="width:150px"><span class="lb">05. AÑO</span><span class="vl">${esc(h.anio)}</span></td><td><span class="lb">06. CARGO</span><span class="vl">${esc(h.cargo)}</span></td></tr></table>
+<table><tr><td style="width:81px"><span class="lb">01. GRADO</span><span class="vl">${esc(h.grado)}</span></td><td style="width:142px"><span class="lb">02. ARMA, CUERPO Y/O ESPECIALIDAD</span><span class="vl">${esc(h.arma||"")}</span></td><td><span class="lb">03. APELLIDOS Y NOMBRES DEL EVALUADO</span><span class="vl nm">${esc(h.nombres)}</span></td><td style="width:164px"><span class="lb">04. CC.</span> <span class="iv">${esc(h.cc)}</span><br><span class="lb">CÓDIGO</span> <span class="iv">${esc(h.codigo)}</span></td></tr></table>
+<table><tr><td style="width:223px"><span class="lb">05. UNIDAD U ORGANIZACIÓN</span><span class="vl">${esc(h.unidad)}</span></td><td style="width:144px"><span class="lb">06. AÑO</span><span class="vl">${esc(h.anio)}</span></td><td><span class="lb">07. CARGO</span><span class="vl">${esc(h.cargo)}</span></td></tr></table>
 <table><tr><td class="sec">REGISTRO ACTUACIONES Y DESEMPEÑOS SIGNIFICATIVOS</td></tr></table>`:"";
-  return `<div class="paper"><div class="cls">RESTRINGIDO</div>${top}
+  return `<div class="paper"><div class="cls">CONFIDENCIAL</div>${top}
 <table><colgroup><col style="width:36px"><col style="width:36px"><col style="width:36px"><col><col style="width:36px"><col style="width:36px"><col style="width:84px"></colgroup>
-<tr><td colspan="3" class="lb" style="text-align:left">7. FECHA</td><td rowspan="2" class="h2" style="vertical-align:middle">08. ANOTACIONES Y CONCEPTOS</td><td colspan="3" class="h2">09. ENTERADO – NOTIFICADO<br>RECLAMO (SI ES DEL CASO)</td></tr>
+<tr><td colspan="3" class="lb" style="text-align:left">8. FECHA</td><td rowspan="2" class="h2" style="vertical-align:middle">09. ANOTACIONES Y CONCEPTOS</td><td colspan="3" class="h2">10. ENTERADO – NOTIFICADO<br>RECLAMO (SI ES DEL CASO)</td></tr>
 <tr><td class="h2">No.</td><td class="h2">DÍA</td><td class="h2">MES</td><td class="h2">DÍA</td><td class="h2">MES</td><td class="h2">FIRMA</td></tr>
 ${rows}${fr}<tr><td colspan="7" style="border-top:1px solid #000;padding:0;height:0"></td></tr></table>
-<div class="cls b">RESTRINGIDO</div></div>`}
+<div class="cls b">CONFIDENCIAL</div></div>`}
 
 /* ============ vistas ============ */
 function render(){
@@ -483,8 +487,8 @@ function renderFolio(app){
   <div class="seg"><button class="btn ${view.tab==="edit"?"pri":""}" data-t="edit">Datos y anotaciones</button><button class="btn ${view.tab==="view"?"pri":""}" data-t="view">Vista previa</button></div>
   <div class="work" data-v="${view.tab}"><div class="left">
    <div class="card tilt"><h3>Datos del evaluado <button class="btn sm" id="eh">Editar</button></h3><dl class="kv z">
-    <dt>01 Grado</dt><dd>${esc(h.grado)}</dd><dt>02 Apellidos y nombres</dt><dd>${esc(h.nombres)}</dd><dt>03 C.C.</dt><dd>${esc(h.cc)}</dd><dt>Código</dt><dd>${esc(h.codigo)}</dd>
-    <dt>04 Unidad</dt><dd>${esc(h.unidad)}</dd><dt>05 Año</dt><dd>${esc(h.anio)}</dd><dt>06 Cargo</dt><dd>${esc(h.cargo)}</dd></dl></div>
+    <dt>01 Grado</dt><dd>${esc(h.grado)}</dd><dt>02 Arma, cuerpo y/o esp.</dt><dd>${esc(h.arma||"—")}</dd><dt>03 Apellidos y nombres</dt><dd>${esc(h.nombres)}</dd><dt>04 C.C.</dt><dd>${esc(h.cc)}</dd><dt>Código</dt><dd>${esc(h.codigo)}</dd>
+    <dt>05 Unidad</dt><dd>${esc(h.unidad)}</dd><dt>06 Año</dt><dd>${esc(h.anio)}</dd><dt>07 Cargo</dt><dd>${esc(h.cargo)}</dd></dl></div>
    <div class="card tilt"><h3>Evaluador actual <button class="btn sm" id="ef">Cambiar</button></h3><div class="z">${S.firm.nombres||S.firm.grado||S.firm.cargo?`<b>${esc((S.firm.grado+" "+S.firm.nombres).trim())}</b><br><span class="muted">${esc(S.firm.cargo)}</span>`:'<span class="warn">Sin evaluador. Pulse «Cambiar» para registrarlo.</span>'}<p class="hint">Se pone solo en cada anotación nueva. Si lo cambia, vale desde la siguiente anotación; las ya hechas no se modifican.</p></div></div>
    ${pdfCardHtml(f)}
    <div class="card tilt"><h3>Anotaciones (${f.notes.length}) <label class="row hint" style="margin:0;text-transform:none;letter-spacing:0;color:var(--mut);font-family:var(--f-b);font-size:14px"><input type="checkbox" id="ent" style="width:auto" ${S.opts.ent?"checked":""}> Enterado = fecha</label></h3>
@@ -526,13 +530,13 @@ function fld(id,label,val,extra=""){return `<div class="fld"><label for="${id}">
 function dls(){return `<datalist id="dcmd">${["Pelotón","Compañía","Batallón","Brigada","División","Fuerza de Tarea","Comando Superior"].map(g=>`<option value="${g}">`).join("")}</datalist><datalist id="dgr">${S.grados.map(g=>`<option value="${esc(g)}">`).join("")}</datalist><datalist id="dcg">${S.cargos.map(g=>`<option value="${esc(g)}">`).join("")}</datalist>`}
 
 function headerModal(f,pageIdx){
-  const isNew=!f,base=isNew?{grado:"",nombres:"",cc:"",codigo:"",unidad:"",anio:"",cargo:""}:hdrFor(f,pageIdx??0);
+  const isNew=!f,base=isNew?{grado:"",arma:"",nombres:"",cc:"",codigo:"",unidad:"",anio:"",cargo:""}:hdrFor(f,pageIdx??0);
   const pgs=f?paginate(f.notes,false):[];
   const m=modal(`<h3>${isNew?"Apertura de folio":"Editar datos básicos"}</h3>${dls()}
-  <div class="grid2" style="margin-top:12px">${fld("h_grado","01. Grado",base.grado,'class="up" autocomplete="off"')}${fld("h_nom","02. Apellidos y nombres del evaluado",base.nombres,'class="up"')}
-  ${fld("h_cc","03. C.C.",base.cc,'inputmode="numeric" placeholder="1.106.892.460"')}${fld("h_cod","Código",base.codigo,'inputmode="numeric" placeholder="1.106.892.460"')}
-  ${fld("h_uni","04. Unidad u organización",base.unidad,'class="up"')}${fld("h_anio","05. Año / periodo",base.anio,'placeholder="2026-2027"')}</div>
-  <div class="fld" style="margin-top:12px">${fld("h_car","06. Cargo",base.cargo,'class="up"')}</div>
+  <div class="grid2" style="margin-top:12px">${fld("h_grado","01. Grado",base.grado,'class="up" autocomplete="off"')}${fld("h_arma","02. Arma, cuerpo y/o especialidad",base.arma||"",'class="up" autocomplete="off"')}
+  ${fld("h_nom","03. Apellidos y nombres del evaluado",base.nombres,'class="up"')}${fld("h_cc","04. C.C.",base.cc,'inputmode="numeric" placeholder="1.106.892.460"')}
+  ${fld("h_cod","Código",base.codigo,'inputmode="numeric" placeholder="1.106.892.460"')}${fld("h_uni","05. Unidad u organización",base.unidad,'class="up"')}
+  ${fld("h_anio","06. Año / periodo",base.anio,'placeholder="2026-2027"')}${fld("h_car","07. Cargo",base.cargo,'class="up"')}</div>
   ${isNew?"":`<div class="sigbox"><h4>¿Dónde aplicar el cambio?</h4>
    <label class="row"><input type="radio" name="sc" value="all" style="width:auto" ${pageIdx==null?"checked":""}> Todas las páginas</label>
    <label class="row"><input type="radio" name="sc" value="some" style="width:auto" ${pageIdx!=null?"checked":""}> Solo páginas específicas</label>
@@ -541,7 +545,7 @@ function headerModal(f,pageIdx){
   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="h0">Cancelar</button><button class="btn pri" id="h1">${isNew?"Abrir folio":"Guardar cambios"}</button></div>`);
   $("#h0",m).onclick=m.close;
   $("#h1",m).onclick=()=>{
-    const v={grado:$("#h_grado",m).value.trim().toUpperCase(),nombres:$("#h_nom",m).value.trim().toUpperCase(),cc:$("#h_cc",m).value.trim(),codigo:$("#h_cod",m).value.trim(),unidad:$("#h_uni",m).value.trim().toUpperCase(),anio:$("#h_anio",m).value.trim(),cargo:$("#h_car",m).value.trim().toUpperCase()};
+    const v={grado:$("#h_grado",m).value.trim().toUpperCase(),arma:$("#h_arma",m).value.trim().toUpperCase(),nombres:$("#h_nom",m).value.trim().toUpperCase(),cc:$("#h_cc",m).value.trim(),codigo:$("#h_cod",m).value.trim(),unidad:$("#h_uni",m).value.trim().toUpperCase(),anio:$("#h_anio",m).value.trim(),cargo:$("#h_car",m).value.trim().toUpperCase()};
     if(!v.nombres||!v.anio){toast("Escriba al menos los apellidos y nombres y el periodo");return}
     remember("grados",v.grado);
     if(isNew){const nf={id:uid(),hdr:v,pageHdr:{},notes:[]};S.folios.push(nf);view={name:"folio",id:nf.id,tab:"edit"}}
@@ -788,7 +792,8 @@ let instEv=null;const INST=["#bInst","#a_inst","#l_inst"];
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;INST.forEach(x=>{$(x).hidden=false})});
 addEventListener("appinstalled",()=>{instEv=null;INST.forEach(x=>{$(x).hidden=true});toast("Aplicación instalada")});
 INST.forEach(x=>{$(x).onclick=()=>{if(instEv){instEv.prompt();instEv=null;INST.forEach(y=>{$(y).hidden=true})}}});
-if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+function updNotice(){if($("#updN"))return;const d=document.createElement("div");d.id="updN";d.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:92vw;background:#0d1b40;color:#eaf3ff;border:1px solid #19e3ff;border-radius:14px;padding:12px 16px;box-shadow:0 0 30px #19e3ff55;display:flex;gap:12px;align-items:center;font-size:15px";d.innerHTML='<span><b>Hay una versión nueva.</b> Cierre la app por completo y vuélvala a abrir.</span><button class="btn pri" style="padding:6px 12px">Entendido</button>';d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)}
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)updNotice()})}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 function backupModal(){
   const m=modal(`<h3>Copia de seguridad</h3><p>Todo queda guardado solo en este dispositivo. Para pasar su trabajo de un equipo a otro, exporte la copia aquí e impórtela en el otro. La copia incluye los PDF de soporte.</p>
@@ -859,29 +864,31 @@ function docxBody(f){
   pgs.forEach((pg,i)=>{const h=hdrFor(f,i),full=i%2===0;
     b+=wp("",{pb:i>0,exact:20});
     if(full){
-    b+=wtbl([10770],wtr(wc(10770,wp(wr("FOLIO CONTROL DISCIPLINARIO",{b:1,sz:28}),{jc:"center",bef:200,aft:200}))));
-    b+=wp(wr("IDENTIFICACIÓN DEL EVALUADO",{b:1,sz:18}),{jc:"center",bef:100,aft:20});
+    b+=wp(wr("ANEXO “C”",{b:1,sz:16}),{jc:"center"});
+    b+=wp(wr("FORMULARIO “3”",{b:1,sz:24}),{jc:"center",aft:40});
+    b+=wtbl([10770],wtr(wc(10770,wp(wr("FOLIO DE VIDA",{sz:18}),{jc:"center",bef:50})+wp(wr("(ARTICULO 33 DEL DECRETO 1799 DE 2000)",{sz:16}),{jc:"center",aft:50}))));
+    b+=wp(wr("IDENTIFICACIÓN DEL EVALUADO",{b:1,sz:22}),{jc:"center",bef:100,aft:20});
     const lab=(t,v,bold)=>wp(wr(t,{b:1,sz:14}),{})+wp(wr(v,{b:bold,sz:22}),{jc:"center"});
-    b+=wtbl([1100,7570,2100],wtr(wc(1100,lab("01. GRADO",h.grado))+wc(7570,lab("02. APELLIDOS Y NOMBRES DEL EVALUADO",h.nombres,1))+wc(2100,wp(wr("03. CC.  ",{b:1,sz:14})+wr(h.cc,{sz:18}),{bef:20})+wp(wr("CÓDIGO  ",{b:1,sz:14})+wr(h.codigo,{sz:18}),{bef:60}))));
+    b+=wtbl([1210,2135,4970,2455],wtr(wc(1210,lab("01. GRADO",h.grado))+wc(2135,lab("02. ARMA, CUERPO Y/O ESPECIALIDAD",h.arma||""))+wc(4970,lab("03. APELLIDOS Y NOMBRES DEL EVALUADO",h.nombres,1))+wc(2455,wp(wr("04. CC.  ",{b:1,sz:14})+wr(h.cc,{sz:18}),{bef:20})+wp(wr("CÓDIGO  ",{b:1,sz:14})+wr(h.codigo,{sz:18}),{bef:60}))));
     b+=gap();
-    b+=wtbl([3700,2300,4770],wtr(wc(3700,lab("04. UNIDAD U ORGANIZACIÓN",h.unidad))+wc(2300,lab("05. AÑO",h.anio))+wc(4770,lab("06. CARGO",h.cargo))));
+    b+=wtbl([3345,2155,5270],wtr(wc(3345,lab("05. UNIDAD U ORGANIZACIÓN",h.unidad))+wc(2155,lab("06. AÑO",h.anio))+wc(5270,lab("07. CARGO",h.cargo))));
     b+=gap();
-    b+=wtbl([10770],wtr(wc(10770,wp(wr("REGISTRO ACTUACIONES Y DESEMPEÑOS SIGNIFICATIVOS",{b:1,sz:18}),{jc:"center",bef:30,aft:30}))));
+    b+=wtbl([10770],wtr(wc(10770,wp(wr("REGISTRO ACTUACIONES Y DESEMPEÑOS SIGNIFICATIVOS",{sz:18}),{jc:"center",bef:30,aft:30}))));
     b+=gap();}
-    let rows=wtr(wc(1680,wp(wr("7. FECHA",{b:1,sz:15})),{span:3})+wc(6500,wp(wr("08.   ANOTACIONES Y CONCEPTOS",{b:1,sz:16}),{jc:"center",bef:140}),{vm:"r",va:"center"})+wc(2590,wp(wr("09. ENTERADO – NOTIFICADO",{b:1,sz:15}),{jc:"center"})+wp(wr("RECLAMO (SI ES DEL CASO)",{b:1,sz:15}),{jc:"center"}),{span:3}));
+    let rows=wtr(wc(1680,wp(wr("8. FECHA",{b:1,sz:15})),{span:3})+wc(6500,wp(wr("09.   ANOTACIONES Y CONCEPTOS",{b:1,sz:16}),{jc:"center",bef:140}),{vm:"r",va:"center"})+wc(2590,wp(wr("10. ENTERADO – NOTIFICADO",{b:1,sz:15}),{jc:"center"})+wp(wr("RECLAMO (SI ES DEL CASO)",{b:1,sz:15}),{jc:"center"}),{span:3}));
     rows+=wtr(["No.","DÍA","MES"].map(t=>wc(560,ctr(t,{b:1,sz:15}))).join("")+wc(6500,"",{vm:"c"})+["DÍA","MES"].map(t=>wc(560,ctr(t,{b:1,sz:15}))).join("")+wc(1470,ctr("FIRMA",{b:1,sz:15})));
     pg.rows.forEach(r=>{const e=S.opts.ent&&r.sig;
       const c=t=>wc(560,wp(wr(t,{sz:20}),{jc:"center"}),{b:NB});
       const en=t=>wc(560,wp(wr(t,{sz:20}),{jc:"center",aft:440}),{b:NB,va:"bottom"}); /* alineado con el nombre del evaluador */
       rows+=wtr(c(r.first?String(r.ni+1).padStart(2,"0"):"")+c(r.first?r.n.dia:"")+c(r.first?r.n.mes:"")+wc(6500,wNote(r),{b:NB})+en(e?r.n.dia:"")+en(e?r.n.mes:"")+wc(1470,"",{b:NB}))});
-    const fill=Math.max(40,pg.A-pg.used-SAF);
+    const fill=Math.max(40,pg.A-pg.used-SAF-20*pg.rows.length);
     rows+=wtr(W.map(w=>wc(w,"",{b:{top:false}})).join(""),fill,"exact");
     b+=wtbl(W,rows);
   });
   return b}
 function doDownload(f){
   const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
-  const hf=(tag)=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:${tag} ${NS}>${wp(wr("RESTRINGIDO",{b:1,sz:22}),{jc:"center"})}</w:${tag}>`;
+  const hf=(tag)=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:${tag} ${NS}>${wp(wr("CONFIDENCIAL",{b:1,sz:22}),{jc:"center"})}</w:${tag}>`;
   const files=[
    {name:"[Content_Types].xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`},
    {name:"_rels/.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`},
