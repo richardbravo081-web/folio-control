@@ -587,13 +587,13 @@ function noteModal(note){
    <input type="hidden" id="n_d"><input type="hidden" id="n_m"><input type="hidden" id="n_a">
    <p class="hint" id="limHint"></p>
    <p class="hint" id="posHint"></p></div>
-   <div class="fld" style="margin-top:10px"><label for="n_t">Título (sale en negrilla; en conceptos y cultura física se arma solo con la cadena)</label><input id="n_t" class="up" style="font-weight:700"></div>
+   <div class="fld" id="n_tw" style="margin-top:10px"><label for="n_t">Título (sale en negrilla; en conceptos y cultura física se arma solo con la cadena)</label><input id="n_t" class="up" style="font-weight:700"></div>
    <div class="sigbox" id="bld" hidden><h4>Indicador, factor y conducta observable</h4><div id="b_indw"><div class="pick" id="b_ind"></div><div id="b_desc" class="hint" style="margin:6px 0 0"></div></div>
     <div class="fld" id="b_facw" style="margin-top:10px" hidden><label for="b_fac">Factor</label><select id="b_fac"></select></div>
     <div id="b_conw" style="margin-top:10px" hidden><label class="hint" style="margin:0">Conducta observable (marque una, o escriba otra abajo)</label><div class="list" id="b_cons"></div><div class="fld" style="margin-top:8px"><label for="b_own">Otra conducta (opcional)</label><input id="b_own" placeholder="Escriba aquí si ninguna de la lista aplica"></div></div>
     <p class="hint">El título se arma solo: tipo, indicador, factor y conducta, todo en un solo párrafo. La conducta sale en minúscula y negrilla. El texto entre paréntesis del indicador es solo una guía; no se copia a la anotación.</p></div>
    <div class="fld" style="margin-top:10px"><label for="n_x">Texto de la anotación (todo se puede editar)</label><textarea id="n_x" rows="8"></textarea>
-   <p class="hint">Una línea que empiece con «## » sale centrada y en negrilla. Donde diga XXX falta un dato.</p></div>
+   <p class="hint">En conceptos y cultura física el título (indicador, factor y conducta) aparece al inicio del recuadro y se va formando solo; el título sale en negrilla en el folio. Una línea que empiece con «## » sale centrada y en negrilla. Donde diga XXX falta un dato.</p></div>
    <div class="box" id="miss" hidden><h4>Datos por completar</h4><div id="mf"></div><p class="hint">Escriba o elija el dato (fechas con calendario). Con ∅ se deja en blanco a propósito.</p></div>
    <div class="sigbox"><h4>Evaluador de esta anotación</h4><div class="grid3">${fld("g_gr","Grado",cur.firm.grado,'class="up" list="dgr"')}${fld("g_nom","Apellidos y nombres",cur.firm.nombres,'class="up"')}${fld("g_car","Cargo (comandante directo)",cur.firm.cargo,'list="dcg"')}</div>
    <p class="hint">Cambiarlo aquí solo afecta a esta anotación. Para cambiarlo desde ahora para todas las nuevas, use «Evaluador».</p></div>
@@ -634,8 +634,13 @@ function noteModal(note){
     const others=f.notes.filter(n=>!note||n.id!==note.id),pos=others.filter(n=>noteKey(n)<=k).length+1,tot=others.length+1;
     $m("#posHint").textContent=pos<tot?`Esta anotación se ubicará en el No. ${String(pos).padStart(2,"0")}, entre las que ya existen. El consecutivo se reorganiza solo.`:`Se agregará al final, con el No. ${String(pos).padStart(2,"0")}.`}
   /* constructor indicador/factor */
+  let initing=false;
+  const splitC=(v,tp)=>{if(!tp)return{t:"",x:v};if(v.startsWith(tp))return{t:tp,x:v.slice(tp.length).replace(/^\s+/,"")};
+    const mm=v.match(/^([\s\S]*?)\s+(En la (?:presente )?fecha[\s\S]*)$/);return mm?{t:mm[1].trim(),x:mm[2]}:{t:tp||"",x:v}};
+  function setT(){const t=bldTitle(cur.cat,cur.b);$m("#n_t").value=t;if(initing)return;
+    const sp=splitC(ta.value,cur.tp||"");cur.tp=t;ta.value=t+(sp.x.trim()?" "+sp.x:"");ta.dispatchEvent(new Event("input"))}
   function drawBld(){
-    const box=$m("#bld");if(!BLD[cur.cat]){box.hidden=true;$m("#n_t").classList.add("up");return}
+    const box=$m("#bld");$m("#n_tw").style.display=BLD[cur.cat]?"none":"";if(!BLD[cur.cat]){box.hidden=true;$m("#n_t").classList.add("up");cur.tp="";return}
     box.hidden=false;$m("#n_t").classList.remove("up");const b=cur.b=cur.b||{ind:"",fac:"",con:""};
     const isCf=cur.cat==="cf";if(isCf)b.ind="CULTURA FISICA";
     const list=IND.filter(x=>isCf?x.n==="CULTURA FISICA":x.n!=="CULTURA FISICA");
@@ -650,11 +655,11 @@ function noteModal(note){
     if(fac){const own=$m("#b_own");
       $m("#b_cons").innerHTML=fac.c.map((t,i)=>`<label class="item" style="justify-content:flex-start"><input type="radio" name="b_c" data-s="${i}" style="width:auto" ${b.con===t?"checked":""}><span>${esc(t)}</span></label>`).join("");
       own.value=fac.c.includes(b.con)?"":(b.con||"");
-      $$("[data-s]",m).forEach(c=>c.onchange=()=>{b.con=fac.c[+c.dataset.s];own.value="";$m("#n_t").value=bldTitle(cur.cat,b)});
-      own.oninput=()=>{b.con=own.value;$$("[data-s]",m).forEach(c=>c.checked=false);$m("#n_t").value=bldTitle(cur.cat,b)}}
-    $m("#n_t").value=bldTitle(cur.cat,b)}
+      $$("[data-s]",m).forEach(c=>c.onchange=()=>{b.con=fac.c[+c.dataset.s];own.value="";setT()});
+      own.oninput=()=>{b.con=own.value;$$("[data-s]",m).forEach(c=>c.checked=false);setT()}}
+    setT()}
   const upd=()=>drawBld();
-  const setNote=(c,t,x,labels)=>{cur.cat=c;cur.titulo=t;cur.texto=x;cur.labels=labels||[];cur.b={ind:BLD[c]&&c==="cf"?"CULTURA FISICA":"",fac:"",con:""};$m("#picker").hidden=true;$m("#ed").hidden=false;$m("#n_t").value=t;ta.value=x;drawBld();drawMiss();posHint()};
+  const setNote=(c,t,x,labels)=>{cur.cat=c;cur.titulo=t;cur.texto=x;cur.labels=labels||[];cur.b={ind:BLD[c]&&c==="cf"?"CULTURA FISICA":"",fac:"",con:""};cur.tp="";$m("#picker").hidden=true;$m("#ed").hidden=false;$m("#n_t").value=t;ta.value=x;drawBld();drawMiss();posHint()};
   function drawPick(){
     const q=($m("#q").value||"").toLowerCase();let h="";
     const match=(s)=>!q||s.toLowerCase().includes(q);
@@ -687,12 +692,12 @@ function noteModal(note){
   }
   ta.addEventListener("input",()=>{cur.labels=cur.labels&&cur.labels.length===occ(ta.value).length?cur.labels:[];drawMiss()});
   $m("#q").oninput=drawPick;drawPick();
-  if(!isNew){$m("#n_t").value=cur.titulo;ta.value=cur.texto;drawBld();if(BLD[cur.cat])$m("#n_t").value=cur.titulo;drawMiss();posHint()}
+  if(!isNew){$m("#n_t").value=cur.titulo;ta.value=BLD[cur.cat]?(cur.titulo+(cur.texto?" "+cur.texto:"")):cur.texto;cur.tp=BLD[cur.cat]?cur.titulo:"";initing=true;drawBld();initing=false;if(BLD[cur.cat])$m("#n_t").value=cur.titulo;drawMiss();posHint()}
   const goCat=()=>{drawPick();$m("#picker").hidden=false;$m("#ed").hidden=true;m.dirty=false};
   const ch=$m("#n_ch");if(ch)ch.onclick=goCat;
   m.back=()=>{const go=()=>{if(isNew&&!$m("#ed").hidden)goCat();else m.close()};if(m.dirty)confirmBox("\u00bfSalir sin guardar? Lo que escribi\u00f3 en esta ventana se perder\u00e1.",go,"Salir sin guardar");else go()};
   $m("#n_c").onclick=m.close;
-  const collect=()=>{cur.dia=$m("#n_d").value;cur.mes=$m("#n_m").value;cur.anio=$m("#n_a").value;cur.titulo=BLD[cur.cat]?$m("#n_t").value.trim():colon($m("#n_t").value.trim().toUpperCase());cur.texto=ta.value.replace(/\s+$/,"");
+  const collect=()=>{cur.dia=$m("#n_d").value;cur.mes=$m("#n_m").value;cur.anio=$m("#n_a").value;if(BLD[cur.cat]){const sp=splitC(ta.value,cur.tp||"");cur.titulo=sp.t.trim();cur.texto=sp.x.replace(/\s+$/,"")}else{cur.titulo=colon($m("#n_t").value.trim().toUpperCase());cur.texto=ta.value.replace(/\s+$/,"")}
     cur.firm={grado:$m("#g_gr").value.trim().toUpperCase(),nombres:$m("#g_nom").value.trim().toUpperCase(),cargo:$m("#g_car").value.trim()};};
   $m("#n_s").onclick=()=>{collect();
     const dt=new Date(+cur.anio,+cur.mes-1,+cur.dia);if(dt.getMonth()!==+cur.mes-1){toast("Esa fecha no existe (revise el día y el mes)");return}
