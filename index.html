@@ -123,10 +123,11 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 
 .paper{font:13.333px/15.33px Arial,Helvetica,sans-serif}
 .paper td.nb{padding:0 4px;font-size:13.333px}.paper td.tx{padding:0 4.67px}
 .paper p{margin:0 0 5.33px}.paper p.c{margin:9.33px 0 6.67px}.paper p.c.nc{margin-top:0}
-.paper .sig{margin:34.67px 0 13.33px}.paper .sig .who,.paper .sig .cargo{font-size:12.67px;line-height:14.5px;min-height:14.5px}
+.paper .sig{margin:34.67px 0 11.5px}.paper .sig .who,.paper .sig .cargo{font-size:12.67px;line-height:14.5px;min-height:14.5px}
 .paper .ax1{text-align:center;font-weight:700;font-size:11px;margin:0}.paper .ax2{text-align:center;font-weight:700;font-size:15px;margin:0 0 4px}
 .paper .tt{font-weight:400;font-size:12px;padding:5px 0;margin-bottom:12px;line-height:1.3}.paper .tt span{font-size:11px}.paper .idt{font-size:14px}.paper .sec{font-weight:400}
-.paper .vl{min-height:20px}.paper td.en{padding-bottom:29px}
+.paper .vl{min-height:20px;font-size:16px}.paper .iv{font-size:16px}.paper td.en{padding-bottom:33px}
+.paper td.nb,.paper td.tx{line-height:18.4px}.paper tr.fill td{line-height:0;font-size:0;padding:0}.paper td.nb{font-size:16px}.paper .sig .who,.paper .sig .cargo{font-size:16px;line-height:18.4px;min-height:18.4px}.paper td.tx{font-size:16px}
 /* modales */
 .ov{position:fixed;inset:0;z-index:50;background:#020611dd;backdrop-filter:blur(5px);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 14px 30px;perspective:1400px}
 .modal{width:min(760px,100%);animation:pop .28s cubic-bezier(.2,.9,.3,1.2);margin-top:3vh}
@@ -323,10 +324,10 @@ const CAT=[
 {id:"movper",g:G_AD,m:"Movimiento de personal",t:"ANOTACIÓN ADMINISTRATIVA: MOVIMIENTO DE PERSONAL.",x:"en la presente fecha se realiza el cambio de Compañía de acuerdo al acta de traspaso de personal No {{No. del acta de traspaso}} de fecha {{Fecha del acta}}, a la Compañía {{Compañía de destino}}, por orden del Comando del Batallón, para que se desempeñe de acuerdo a sus especialidades y habilidades."},
 {id:"salcur",g:G_AD,m:"Salida a curso",t:"ADMINISTRATIVA: SALIDA CURSO.",x:"En la fecha de acuerdo a radiograma No {{No. de radiograma}} de fecha {{Fecha del radiograma}}, sale como aspirante a realizar curso de {{Nombre del curso}} al {{Lugar del curso}}."},
 {id:"informe",g:G_AD,m:"Informe (incumplimiento de órdenes)",t:"ANOTACIÓN ADMINISTRATIVA: INFORME:",x:"En la presente fecha se le realiza informe por incumplir las ordenes de carácter permanente emitidas por el comando del Batallón, Compañía y Pelotón, al encontrarse {{Hecho observado}}, de acuerdo a orden del día No {{No. de orden del día}} Articulo {{No. de artículo}}, Anexo ampliación en Informe."},
-{id:"cpos",g:G_CO,m:"Concepto positivo [Indicador y factor]",b:1,t:"CONCEPTO POSITIVO:",x:"En la presente fecha se emite un concepto positivo al soldado profesional por {{Motivo por el cual se destacó en el mes (comportamientos o habilidades observadas)}}, demostrando su sentido de pertenecía por la institución y la unidad, de igual manera su comportamiento refleja los principios, valores y profesionalismo en cada una de las ordenes emitidas por sus superiores, cualidades incólumes en los hombres que conforman esta unidad."},
-{id:"cneg",g:G_CO,m:"Concepto negativo [Indicador y factor]",b:1,t:"CONCEPTO NEGATIVO:",x:"En la presente fecha se emite un concepto negativo al soldado profesional por {{Motivo de la falta observada en el mes}}, demostrado su falta de profesionalismo y desinterés en el incumplimiento de las ordenes de carácter permanente emitidas por el comando del {{Comando que emitió la orden (Pelotón, Compañía, Batallón, Brigada, División, Fuerza de Tarea…)}}, se exhorta al servidor público a mejorar su comportamiento en benéfico de la institución."},
-{id:"cf",g:G_CF,m:"Prueba física",t:"CULTURA FÍSICA - PRUEBA FÍSICA:",x:"En la fecha se evalúa la cultura física con los siguientes resultados así: DIFERENCIA TALLA-PESO PRUEBA FÍSICA Edad: {{Edad (años)}} años Flexiones de Abdominales: {{Flexiones de abdominales (cantidad)}} {{Flexiones de abdominales (%)}} Estatura: {{Estatura (metros)}} Mts Flexiones de Brazos: {{Flexiones de brazos (cantidad)}} {{Flexiones de brazos (%)}} Peso: {{Peso (kg)}} Kg. Carrera 1,5 Millas: {{Carrera 1,5 millas (tiempo)}} {{Carrera 1,5 millas (%)}} Diferencia: {{Diferencia}} Total Prueba Física: {{Total prueba física (puntos)}} Puntos."},
-{id:"felic",g:G_FE,m:"Felicitación (indicador y factor)",b:1,t:"FELICITACIÓN:",x:"El comando del {{Comando que felicita (Pelotón, Compañía, Batallón, Brigada, División, Fuerza de Tarea…)}}, felicita al soldado profesional por {{Motivo por el cual se destacó en el mes (comportamientos o habilidades observadas)}}, demostrando su sentido de pertenecía por la institución y la unidad, de igual manera su comportamiento refleja los principios, valores y profesionalismo en cada una de las ordenes emitidas por sus superiores, cualidades incólumes en los hombres que conforman esta unidad, de acuerdo orden semanal No. {{No. de orden semanal}} Art. {{No. de artículo}}."},
+{id:"cpos",g:G_CO,m:"Concepto positivo (indicador, factor y conducta)",b:1,t:"CONCEPTO POSITIVO:",x:"En la presente fecha se emite un concepto positivo al soldado profesional por {{Motivo por el cual se destacó en el mes (comportamientos o habilidades observadas)}}, demostrando su sentido de pertenecía por la institución y la unidad, de igual manera su comportamiento refleja los principios, valores y profesionalismo en cada una de las ordenes emitidas por sus superiores, cualidades incólumes en los hombres que conforman esta unidad."},
+{id:"cneg",g:G_CO,m:"Concepto negativo (indicador, factor y conducta)",b:1,t:"CONCEPTO NEGATIVO:",x:"En la presente fecha se emite un concepto negativo al soldado profesional por {{Motivo de la falta observada en el mes}}, demostrado su falta de profesionalismo y desinterés en el incumplimiento de las ordenes de carácter permanente emitidas por el comando del {{Comando que emitió la orden (Pelotón, Compañía, Batallón, Brigada, División, Fuerza de Tarea…)}}, se exhorta al servidor público a mejorar su comportamiento en benéfico de la institución."},
+{id:"cf",g:G_CF,m:"Prueba física (indicador, factor y conducta)",b:1,t:"ANOTACIÓN: CULTURA FÍSICA:",x:"En la fecha se evalúa la cultura física con los siguientes resultados así:\nMantenimiento de la relación de talla y peso:\nTalla: {{Talla (cm)}} cm\nPeso: {{Peso (kg)}} kg\nEdad: {{Edad (años)}} años\nNivel de calidad física: {{Nivel de calidad física (%)}} %\nFlexiones de brazos: {{Flexiones de brazos (cantidad)}}\nFlexiones abdominales: {{Flexiones abdominales (cantidad)}}\nCarrera continua milla y media: {{Carrera milla y media (minutos)}} min\nPuntos prueba física: {{Puntos prueba física}}\nPuntos en contra relación talla peso: -{{Puntos en contra talla-peso}}\nPuntos total: {{Puntos total}}"},
+{id:"felic",g:G_FE,m:"Felicitación",t:"FELICITACIÓN:",x:"{{Felicitación (copie y pegue el texto de la orden del día o semanal)}}, de acuerdo a la orden semanal No. {{No. de orden semanal}} Artículo {{No. de artículo}}."},
 {id:"cierre1",g:G_CI,m:"Cierre · término de lapso calificable",t:"ANOTACIÓN ADMINISTRATIVA CIERRE:",x:"En la fecha se cierra el presente folio de vida por término de lapso calificable."},
 {id:"cierre2",g:G_CI,m:"Cierre · sueldo de retiro (pase a la reserva)",t:"ANOTACIÓN ADMINISTRATIVA CIERRE:",x:"En la fecha se cierra el presente folio de vida por tener derecho al sueldo de retiro de acuerdo a la Orden Administrativa de Personal N° {{No. de la OAP}} de fecha {{Fecha de la OAP}}, con pase a la reserva."},
 {id:"cierre3",g:G_CI,m:"Cierre · traslado",t:"ANOTACIÓN ADMINISTRATIVA CIERRE:",x:"En la fecha se cierra el presente folio de vida por TRASLADO de acuerdo a la Orden Administrativa de Personal N° {{No. de la OAP}} de fecha {{Fecha de la OAP}}, al Batallón {{Batallón de destino}}."},
@@ -334,23 +335,14 @@ const CAT=[
 ];
 const colon=t=>{t=String(t||"").replace(/[\s.:]+$/,"");return t?t+":":""};
 CAT.forEach(k=>k.t=colon(k.t));
-const IND=[
-{n:"CONDICIONES PERSONALES",f:["CAPACIDAD DE DINAMISMO. (PRO ACTIVIDAD)","EXPRESIÓN ORAL O ESCRITA","CORTESIA MILITAR","CULTURA GENERAL","CUMPLIMIENTO DE COMPROMISOS ADQUIRIDOS CON TERCEROS","DOMINIO DE SÍ MISMO","PUNTUALIDAD A LOS ACTOS DEL SERVICIO Y/O PRESENTACIONES","DISPOSICIÓN Y ACTITUD HACIA LA COLABORACIÓN","CAPACIDAD PARA ASIMILAR LA CRÍTICA","ESPÍRITU DE INVESTIGACIÓN Y CREATIVIDAD","COMPORTAMIENTO EN ACTOS PÚBLICOS DE CARÁCTER PARTICULAR","SOLIDARIDAD PARA CON LA INSTITUCIÓN Y SUS MIEMBROS","PERSONALIDAD DEFINIDA ACUERDO CON SU GRADO","ESPÍRITU DE CUERPO"]},
-{n:"CONDICIONES PROFESIONALES",f:["ACTUALIZACIÓN Y CAPACITACIÓN EN TEMAS DE LA PROFESIÓN MILITAR","APLICACIÓN DE CONOCIMIENTOS EN DESARROLLO DE TAREAS EN BENEFICIO DE LA FUERZA","CAPACIDAD DE RECOLECCIÓN Y ANÁLISIS DE INFORMACIÓN DE APLICACIÓN PARA LA INTELIGENCIA","ESPÍRITU DE SUPERACIÓN PERSONAL EN EL CAMPO MILITAR. (CURSOS MILITARES)","MEJORAMIENTO DE LA DISCIPLINA E IMAGEN INSTITUCIONAL","CURSOS Y ESTUDIOS REALIZADOS DE CARÁCTER NO MILITAR"]},
-{n:"DESEMPEÑO EN EL CARGO",f:["CUMPLIMIENTO DE FUNCIONES Y RESPONSABILIDADES INHERENTES AL CARGO","CAPACIDAD PARA TRABAJO EN EQUIPO","CONSAGRACIÓN AL TRABAJO","CORRECCIÓN DE OBSERVACIONES Y FALLAS","CUMPLIMIENTO MISIÓN TÁCTICA PRINCIPAL","CUMPLIMIENTO DE OBJETIVOS PROPUESTOS","DESEMPEÑO EN FUNCIONES ADICIONALES O ENCARGOS"]},
-{n:"ÉTICA MILITAR",sub:{
-"HONOR":["Obrar recto e irreprochable."],
-"LEALTAD":["Fidelidad, sinceridad, sentido de pertenencia y franqueza para con la Institución, superiores y los subordinados"],
-"VALOR":["Coraje, arrojo, valentía, ímpetu, bravura, intrepidez, demostradas en desarrollo de acciones contra el enemigo."],
-"ABNEGACIÓN":["Sacrificio de propios intereses al servicio de la institución militar y del interés general."],
-"SUBORDINACIÓN":["Sujeción, dependencia y obediencia al mando superior.","Cumplimiento de las normas militares relacionadas con la subordinación y obediencia."],
-"COMPAÑERISMO":["Vinculo de armonía y correspondencia espontánea entre compañeros."],
-"VERACIDAD":["Realidad en las cosas que se dicen o se hacen."],
-"JUSTICIA":["Imparcialidad, equidad, rectitud.","Cumplimiento estricto a normas de Derechos Humanos y DIH.","Aplicación estricta e imparcial de los reglamentos vigentes legales y códigos disciplinarios y de JPM."],
-"RESPETO A LA CONDICIÓN MILITAR":["Comportamiento personal, familiar, profesional y social ajustado a las normas de conducta, educación y urbanidad.","Uso de uniformes, insignias y distintivos acuerdo con las disposiciones reglamentarias vigentes.","Porte militar.","Presentación personal.","Observancia de la ley y disposiciones gubernamentales.","Respeto a las autoridades civiles y de policía.","Comportamiento en Actos públicos y ceremonias de carácter militar."]}}];
-const BLD={cpos:"CONCEPTO POSITIVO",cneg:"CONCEPTO NEGATIVO",felic:"FELICITACIÓN"};
+const IND=[{"n":"CONDICIONES PERSONALES","d":"Define las caracteristlcas personales del personal, que contribuyen a un desempeño excepcional y aporte al cumplimiento de la estrategia institucional.","f":[{"n":"DOMINIO DE SI MISMO","c":["Responde con actitud receptiva frente a las críticas o llamados de atención.","Demuestra una actitud asertiva y equilibrada manteniendo el control de sus emociones, frente a situaciones críticas.","Demuestra capacidad de autocrítica.","Maneja adecuadamente las críticas y corrige aquellos aspectos que son señalados por sus superiores.","Demuestra comportamientos esperados de acuerdo a su grado a su rol en la Institución."]},{"n":"SOLUCIÓN DE CONFLICTOS","c":["Busca y analiza la información que permita identificar los problemas, ejecutando cursos de acción y diseñando planes de contingencia.","Es imparcial, flexible y abierto a nuevas alternativas e ideas propuestas por otras personas, para tomar decisiones asertivas.","Busca soluciones rápidas y efectivas a los problemas de acuerdo con su nivel de atribución, asumiendo la responsabilidad de las decisiones que toma."]},{"n":"COMUNICACIÓN EFECTIVA","c":["Escucha activamente las ordenes e instrucciones que emite su superior; asegurándose por medio de preguntas de la comprensión del mensaje recibido.","Trasmite la información verbal o escrita en forma clara, oportuna y precisa.","Manifiesta con un lenguaje respetuoso, asertivo y coherente sus argumentos, sugerencias y desacuerdos."]},{"n":"LIDERAZGO","c":["Su comportamiento ejemplar sirve de modelo, influyendo positivamente en su equipo de trabajo.","Muestra seguridad en sus actuaciones y genera credibilidad por su congruencia.","Genera compromiso y cohesión en el personal a su cargo.","Establece relaciones adecuadas, basadas en el buen trato y respeto, generando cooperación y participación, en el entorno en el que se desempeña.","Identifica y potencializa las capacidades y habilidades del personal a su cargo.","Confía en las capacidades de su equipo de trabajo y los anima para Superar los obstáculos y desafíos que se presentan."]}]},{"n":"ÉTICA MILITAR","d":"Son todos aquellos comportamientos y prácticas que rigen a los integrantes de la institucion para que actúen conforme a los principios, valores y normas vigentes.","f":[{"n":"VOCACIÓN MILITAR","c":["Demuestra interés superior para ejercer la Profesión Militar.","Muestra disponibilidad y actitud positiva para atender las necesidades del servicio.","Genera confianza en su entorno por su disposición para servir.","Demuestra espíritu de cuerpo.","Transmite a su equipo de trabajo amor por la patria y sentido de pertenencia por la Institución.","Sacrifica sus propios intereses por el servicio a la Institución."]},{"n":"COMPROMISO MILITAR","c":["Porta su uniforme, insignias, distintivos y condecoraciones de acuerdo con las disposiciones reglamentarias vigentes, siendo seleccionado corno el mejor, en revista de presentación personal.","Proyecta con su comportamiento una adecuada Imagen Institucional.","Fomenta en su equipo de trabajo el cumplimiento y respeto por los principios y valores institucionales.","Es reconocido por su disciplina, rigor, orden, empeño y constancia.","Actúa acuerdo a los principios y valores institucionales, promoviendo su cumplimiento a través del ejemplo.","Demuestra comportamiento ejemplar en ceremonias de carácter militar.","Demuestra coraje, arrojo, valentia, ímpetu, bravura, intrepidez en desarrollo de acciones contra el enemigo.","Cumple las normas militares relacionadas con la subordinación la obediencia."]},{"n":"TRANSPARENCIA Y COMPORTAMIENTO INTEGRAL","c":["Demuestra un comportamiento personal, profesional, familiar y social, ajustado a las normas de conducta, educación y urbanidad, siendo un referente para los demás.","Genera confianza por su comportamiento coherente entre lo que piensa, dice y hace.","Cumple con los compromisos adquiridos con terceros.","Actúa, promueve y difunde la transparencia institucional en cada una de sus labores.","Demuestra rectitud, Integridad y honestidad en el manejo de bienes de la institución.","Aplica medidas de seguridad y de control que prevengan corrupción en su área de desempeño.","Aplica y cumple de manera estricta e imparcial la Constitución, la ley y demás normas castrenses vigentes.","Respeta las autoridades civiles y de Policía.","Demuestra coherencia entre su actuar como militar y su desempeño como profesional.","Actúa en todo momento de acuerdo con las normas y buenas prácticas de su carrera profesional, técnica o tecnológica.","Resguarda la reserva, integridad y disponibilidad de la información."]}]},{"n":"CONDICIONES PROFESIONALES","d":"Define las características, competencias y capacidades profesionales aplicadas al ejercicio del rol militar en los diferentes cuerpos, armas, especialidades, modalidades, caracteristicas o áreas de conocimiento.","f":[{"n":"DOMINIO DE SU CONOCIMIENTO PROFESIONAL","c":["Aplica el conocimiento de su profesión para el desarrollo de actividades y tareas en beneficio de la Fuerza.","Demuestra capacidad para generar y construir conocimiento al servicio de la Institución.","Demuestra capacidad para transmitir su conocimiento a otros.","Disposición constante a mantenerse actualizado y entrenado en su área de conocimiento.","Propone proyectos creativos e innovadores en el desempeño de sus labores.","Desarrolla investigaciones en beneficio de la Fuerza.","Habilidad para elaborar apreciaciones de situación."]},{"n":"CAPACIDAD DE PLANEACIÓN Y ORGANIZACIÓN","c":["Define objetivos a corto, mediano y largo plazo, coherentes con las metas institucionales.","Establece las prioridades de las actividades y tareas asignadas.","Establece a su nivel planes prácticos y confiables alineados con los objetivos estratégicos.","Monitorea y supervisa la ejecución de las actividades planeadas."]},{"n":"COMPROMISO INSTITUCIONAL","c":["Conoce las políticas y directrices de la Institución.","Adapta su conducta a las políticas y directrices de la Constitución.","Promueve y difunde el cumplimiento de las políticas institucionales y directrices de la Institución, siendo un referente de ejemplo para los demás."]}]},{"n":"DESEMPEÑO EN EL CARGO","d":"Capacidad para desarrollar en un nivel superior las funciones propias de su cargo","f":[{"n":"RESPONSABILIDAD EN EL CUMPLIMIENTO DE FUNCIONES","c":["Conoce, comprende y cumple con precisión las funciones de su cargo.","Prioriza sus activades y administra efectivamente el tiempo en eI cumplimiento de tareas.","Cumple objetivos concretos y medibles en el desempeño de su cargo.","Genera estrategias para mejorar su desempeño y lograr eI cumplimiento sobresaliente de sus funciones.","Demuestra compromiso y responsabilidad cuando cumple funciones adicionales o encargos.","Da cumplimiento a la misión táctica principal.","Demuestra consagración al trabajo.","Brinda una adecuada inducción, orientación y capacitación al personal asignado a su área de trabajo.","Supervisa y controla las tareas asignadas."]},{"n":"TRABAJO EN EQUIPO","c":["Participa con agrado en actividades grupales, realizando aportes significativos y atendiendo las propuestas por los demás.","Capacidad para coordinar con otras dependencias, Unidades o Fuerzas, los apoyos requeridos para dar cumplimiento a los objetivos planteados por eI equipo de trabajo.","Promueve un ambiente positivo de colaboración, comunicación, respeto y confianza entre los integrantes del equipo. institucionales.","Cumple con responsabilidad las tareas asignadas en eI equipo de trabajo contribuyendo al logro de los objetivos planteados.","Reconoce la importancia del trabajo en equipo demostrando solidaridad al apoyar a los integrantes que lo requieren.","Comparte su conocimiento, experiencias y recursos en beneficio del equipo de trabajo."]},{"n":"ORIENTACIÓN A RESULTADOS","c":["Demuestra interés por hacer de manera sobresaliente su trabajo expresa preocupación por los resultados.","Evalúa constantemente su desempeño, generando estrategias de mejora.","Realiza sus funciones más allá de la simple labor y modifica sus métodos para conseguir mejoras en eI desempeño.","Se fija metas ambiciosas y se esfuerza por alcanzarlas.","Capacidad para obtener resultados por encima de los estándares en revistas de instrucción o de inspección.","Capacidad para obtener resultados de calidad, empleando la menor cantidad de tiempo y recursos.","Capacidad para formular y aplicar estrategias, tácticas y planes."]}]},{"n":"CULTURA FISICA","d":"Conjunto de hábitos de vida saludables que permiten mantener el desempeño militar y el nivel psicofísico del personal para garantizar el cumplimiento de la misión constitucional y la reducción del riesgo de padecer enfermedades crónicas no transmisibles,","f":[{"n":"MANTENIMIENTO DE LA RELACIÓN TALLA PESO","c":["Sin excepción se presentará a las pruebas físicas programadas y en caso de encontrarse por fuera de los parámetros de normalidad establecidos en la tabla enunciada, se afectará la evaluación del indicador de cultura física, con un punto en contra al completar cada dos (02) kilos de peso en exceso entendiéndose que hay mayor cantidad de masa grasa vs masa magra o en déficit.","En consecuencia, este personal deberá ser valorado y certificado por la especialidad médica correspondiente para eI caso, en los establecimientos de sanidad militar, con eI fin de iniciar eI respectivo tratamiento con resultados medibles durante su periodo de evaluación, ampliar relación talla peso margen de maniobra y alerta temprana.","Si eI personal evaluado cuenta con valoración médica y presenta adherencia al tratamiento ordenado, deberá anexar en cada prueba física la certificación médica de sanidad militar y en este caso, no se afectará la evaluación del indicador de cultura física con puntos en contra"]},{"n":"NIVEL DE CALIDAD FÍSICA DEL EVALUADO","c":["Será evaluado de acuerdo con las normas establecidas en la Directiva Permanente \"evaluación de la condición física militar\" que se encuentre vigente, teniendo en cuenta la escala de puntaje establecido.","Cada Fuerza deberá implementar la realización de actividad física controlada, a través de las autoridades competentes mínimo dos veces semanales, de lunes a viernes dentro de la jornada laboral establecida en su régimen interno."]},{"n":"DESEMPEÑO DEPORTIVO","c":["Las rnedallas deportivas por primero, segundo o tercer puesto, obtenidas en competencias de nivel nacional, internacional o Interfuerzas.","Personal que haya participado en competencias deportivas de nivel nacional. internacional o Interfuerzas."]}]}];
+const BLD={cpos:"CONCEPTO POSITIVO",cneg:"CONCEPTO NEGATIVO",cf:"ANOTACIÓN: CULTURA FÍSICA"};
 const clean=t=>t.replace(/[\s.]+$/,"");
-function bldTitle(kind,b){const parts=[];if(b.ind)parts.push(b.ind);if(b.fac)parts.push(clean(b.fac));if(b.subs&&b.subs.length)parts.push(b.subs.map(clean).join(" - "));return colon(BLD[kind]+(parts.length?": "+parts.join(", "):""))}
+function bldTitle(kind,b){const k=BLD[kind];let t=k;
+  if(kind==="cf"){if(b.fac)t+=" - "+clean(b.fac)}else{const parts=[];if(b.ind)parts.push(b.ind);if(b.fac)parts.push(clean(b.fac));if(parts.length)t+=": "+parts.join(" - ")}
+  const con=(b.con||"").trim().toLowerCase();
+  if(con)return t+": "+(/[.]$/.test(con)?con:con+".");
+  return colon(t)}
 const GRUPOS=[G_AP,G_AD,G_CO,G_CF,G_FE,G_CI];
 function fromTpl(x){const labels=[];const text=x.replace(/\{\{(.*?)\}\}/g,(_,l)=>{labels.push(l);return "XXX"});return{text,labels}}
 
@@ -369,7 +361,7 @@ const yearsOf=f=>{const m=(f.hdr.anio||"").match(/\d{4}/g)||[];const a=+m[0]||ne
 const defYear=(f,mes)=>{const y=yearsOf(f);return +mes>=12?y.a:y.b};
 const noteKey=n=>(+n.anio||0)*10000+(+n.mes||0)*100+(+n.dia||0);
 function sortNotes(f){f.notes=f.notes.map((n,i)=>[n,i]).sort((x,y)=>noteKey(x[0])-noteKey(y[0])||x[1]-y[1]).map(x=>x[0])}
-function migrate(){S.folios.forEach(f=>{f.notes.forEach(n=>{n.titulo=colon(n.titulo||"");if(!n.anio)n.anio=String(defYear(f,n.mes))});sortNotes(f)});S.tpls.forEach(t=>t.titulo=colon(t.titulo))}
+function migrate(){S.folios.forEach(f=>{f.notes.forEach(n=>{if(!(n.b&&n.b.con))n.titulo=colon(n.titulo||"");if(!n.anio)n.anio=String(defYear(f,n.mes))});sortNotes(f)});S.tpls.forEach(t=>t.titulo=colon(t.titulo))}
 function load(){try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}if(!S||!S.folios)S=seed();
   S.opts=S.opts||{ent:true};S.tpls=S.tpls||[];S.cargos=S.cargos||[];S.grados=S.grados||[];migrate();}
 function save(){try{S.ls=effNow();localStorage.setItem(LS,JSON.stringify(S));sv(LS_Z,"1")}catch(e){}}
@@ -382,7 +374,7 @@ function toast(m){const t=document.createElement("div");t.className="toast";t.te
 /* ============ motor de maquetación: medidas reales de Arial ============ */
 const AWR="278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584".split(" ").map(Number);
 const AWB="278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584".split(" ").map(Number);
-const PAGE_H=16520,LH=230,MINL=2,SAF=200,TWID=6360*0.985,H_FULL=3400,H_EVEN=780,A_FULL=PAGE_H-H_FULL,A_EVEN=PAGE_H-H_EVEN;
+const PAGE_H=16520,LH=276,MINL=2,SAF=200,TWID=6360*0.985,H_FULL=3400,H_EVEN=780,A_FULL=PAGE_H-H_FULL,A_EVEN=PAGE_H-H_EVEN;
 function cw(ch,b){const c=ch.charCodeAt(0);if(c>=32&&c<127)return(b?AWB:AWR)[c-32];
   if(ch==="–")return 556;if(ch==="—")return 1000;if(ch==="“"||ch==="”")return b?500:333;if(ch==="‘"||ch==="’")return b?278:222;
   const d=ch.normalize("NFD").charCodeAt(0);if(d>=32&&d<127)return(b?AWB:AWR)[d-32];return 556}
@@ -395,16 +387,20 @@ function wrapW(words,avail,pt){const out=[];let cur=[],w=0;
 function noteLines(n,word){
   const bl=t=>word?t.replace(OCC,"").replace(/ {2,}/g," ").replace(/ ([,.;:])/g,"$1"):t;
   const ps=n.texto.split("\n").filter(p=>p.trim()!==""),L=[];let first=true,pi=0;
-  const add=(words,kind)=>{const ls=wrapW(words,TWID,10);ls.forEach((w,j)=>L.push({w,kind,pi,pf:j===0,pl:j===ls.length-1}));pi++};
+  const add=(words,kind)=>{const ls=wrapW(words,TWID,12);ls.forEach((w,j)=>L.push({w,kind,pi,pf:j===0,pl:j===ls.length-1}));pi++};
   ps.forEach(p=>{if(p.startsWith("## ")){add(toWords(bl(p.slice(3)),1),"h");first=false;return}
     const ws=toWords(bl(p),0);add(first?toWords(n.titulo,1).concat(ws):ws,"p");first=false});
   if(!ps.length)add(toWords(n.titulo,1),"p");
   return L}
 function chunkH(L,a,b){let h=0;for(let i=a;i<b;i++){const x=L[i];h+=LH;if(x.pf&&x.kind==="h")h+=140;if(x.pl||i===b-1)h+=x.kind==="h"?100:80}return h}
 function sigH(n){const f=n.firm||{},nm=((f.grado||"")+" "+(f.nombres||"")).trim().toUpperCase();
-  return 520+218*wrapW(toWords(nm,0),TWID,9.5).length+218*wrapW(toWords(f.cargo||"",0),3360*0.985,9.5).length+200}
+  return 520+LH*wrapW(toWords(nm,0),TWID,12).length+LH*wrapW(toWords(f.cargo||"",0),3360*0.985,12).length+200}
+const HW={grado:1210,arma:2135,nombres:4670,unidad:3345,anio:2155,cargo:5270};
+function hdrH(h){const L=(v,w,b)=>wrapW(toWords(String(v||"").toUpperCase()===String(v||"")?v||"":v||"",b),(w-140)*0.985,12).length;
+  const r1=Math.max(L(h.grado,HW.grado),L(h.arma,HW.arma),L(h.nombres,HW.nombres,1)),r2=Math.max(L(h.unidad,HW.unidad),L(h.anio,HW.anio),L(h.cargo,HW.cargo));
+  return H_FULL+LH*((r1-1)+(r2-1))}
 function layoutFolio(f,word){
-  const pages=[];const mk=()=>{const i=pages.length;return{rows:[],used:0,A:i%2===0?A_FULL:A_EVEN}};
+  const pages=[];const mk=()=>{const i=pages.length;return{rows:[],used:0,A:i%2===0?PAGE_H-hdrH(hdrFor(f,i)):A_EVEN}};
   let cur=mk();
   const next=()=>{pages.push(cur);cur=mk()};
   f.notes.forEach((n,ni)=>{
@@ -443,7 +439,7 @@ function pageHTML(f,i,pg,total,word){
   const top=full?`<div class="ax1">ANEXO “C”</div><div class="ax2">FORMULARIO “3”</div>
 <div class="tt">FOLIO DE VIDA<br><span>(ARTICULO 33 DEL DECRETO 1799 DE 2000)</span></div>
 <div class="idt">IDENTIFICACIÓN DEL EVALUADO</div>
-<table><tr><td style="width:81px"><span class="lb">01. GRADO</span><span class="vl">${esc(h.grado)}</span></td><td style="width:142px"><span class="lb">02. ARMA, CUERPO Y/O ESPECIALIDAD</span><span class="vl">${esc(h.arma||"")}</span></td><td><span class="lb">03. APELLIDOS Y NOMBRES DEL EVALUADO</span><span class="vl nm">${esc(h.nombres)}</span></td><td style="width:164px"><span class="lb">04. CC.</span> <span class="iv">${esc(h.cc)}</span><br><span class="lb">CÓDIGO</span> <span class="iv">${esc(h.codigo)}</span></td></tr></table>
+<table><tr><td style="width:81px"><span class="lb">01. GRADO</span><span class="vl">${esc(h.grado)}</span></td><td style="width:142px"><span class="lb">02. ARMA, CUERPO Y/O ESPECIALIDAD</span><span class="vl">${esc(h.arma||"")}</span></td><td><span class="lb">03. APELLIDOS Y NOMBRES DEL EVALUADO</span><span class="vl nm">${esc(h.nombres)}</span></td><td style="width:184px"><span class="lb">04. CC.</span> <span class="iv">${esc(h.cc)}</span><br><span class="lb">CÓDIGO</span> <span class="iv">${esc(h.codigo)}</span></td></tr></table>
 <table><tr><td style="width:223px"><span class="lb">05. UNIDAD U ORGANIZACIÓN</span><span class="vl">${esc(h.unidad)}</span></td><td style="width:144px"><span class="lb">06. AÑO</span><span class="vl">${esc(h.anio)}</span></td><td><span class="lb">07. CARGO</span><span class="vl">${esc(h.cargo)}</span></td></tr></table>
 <table><tr><td class="sec">REGISTRO ACTUACIONES Y DESEMPEÑOS SIGNIFICATIVOS</td></tr></table>`:"";
   return `<div class="paper"><div class="cls">CONFIDENCIAL</div>${top}
@@ -581,8 +577,8 @@ function fmtVal(kind,v){
 function noteModal(note){
   const f=F(),isNew=!note,t0=new Date();
   const mes0=p2(t0.getMonth()+1);
-  let cur=note?JSON.parse(JSON.stringify(note)):{id:uid(),cat:null,titulo:"",texto:"",labels:[],dia:p2(t0.getDate()),mes:mes0,anio:String(t0.getFullYear()),firm:{...S.firm},b:{ind:"",fac:"",subs:[]}};
-  if(note&&BLD[cur.cat]&&!cur.b)cur.b={ind:"",fac:"",subs:[]};
+  let cur=note?JSON.parse(JSON.stringify(note)):{id:uid(),cat:null,titulo:"",texto:"",labels:[],dia:p2(t0.getDate()),mes:mes0,anio:String(t0.getFullYear()),firm:{...S.firm},b:{ind:"",fac:"",con:""}};
+  if(note&&BLD[cur.cat]&&!cur.b)cur.b={ind:"",fac:"",con:""};
   const m=modal(`<h3>${isNew?"Nueva anotación":"Editar anotación"}</h3>${dls()}
   <div id="picker" ${isNew?"":"hidden"}><input id="q" placeholder="Buscar tipo de anotación… (vacaciones, permiso, concepto…)" style="margin:10px 0 0">
    <div id="plist"></div></div>
@@ -591,11 +587,11 @@ function noteModal(note){
    <input type="hidden" id="n_d"><input type="hidden" id="n_m"><input type="hidden" id="n_a">
    <p class="hint" id="limHint"></p>
    <p class="hint" id="posHint"></p></div>
-   <div class="fld" style="margin-top:10px"><label for="n_t">Título (sale en mayúsculas y negrilla, termina en dos puntos)</label><input id="n_t" class="up" style="font-weight:700"></div>
-   <div class="sigbox" id="bld" hidden><h4>Indicador y factor</h4><div class="pick" id="b_ind"></div>
+   <div class="fld" style="margin-top:10px"><label for="n_t">Título (sale en negrilla; en conceptos y cultura física se arma solo con la cadena)</label><input id="n_t" class="up" style="font-weight:700"></div>
+   <div class="sigbox" id="bld" hidden><h4>Indicador, factor y conducta observable</h4><div id="b_indw"><div class="pick" id="b_ind"></div><div id="b_desc" class="hint" style="margin:6px 0 0"></div></div>
     <div class="fld" id="b_facw" style="margin-top:10px" hidden><label for="b_fac">Factor</label><select id="b_fac"></select></div>
-    <div id="b_subw" style="margin-top:10px" hidden><label class="hint" style="margin:0">Subfactores de la ética militar (marque uno o varios)</label><div class="list" id="b_subs"></div></div>
-    <p class="hint">El título se arma solo: tipo, indicador, factor y subfactor, todo en un solo párrafo.</p></div>
+    <div id="b_conw" style="margin-top:10px" hidden><label class="hint" style="margin:0">Conducta observable (marque una, o escriba otra abajo)</label><div class="list" id="b_cons"></div><div class="fld" style="margin-top:8px"><label for="b_own">Otra conducta (opcional)</label><input id="b_own" placeholder="Escriba aquí si ninguna de la lista aplica"></div></div>
+    <p class="hint">El título se arma solo: tipo, indicador, factor y conducta, todo en un solo párrafo. La conducta sale en minúscula y negrilla. El texto entre paréntesis del indicador es solo una guía; no se copia a la anotación.</p></div>
    <div class="fld" style="margin-top:10px"><label for="n_x">Texto de la anotación (todo se puede editar)</label><textarea id="n_x" rows="8"></textarea>
    <p class="hint">Una línea que empiece con «## » sale centrada y en negrilla. Donde diga XXX falta un dato.</p></div>
    <div class="box" id="miss" hidden><h4>Datos por completar</h4><div id="mf"></div><p class="hint">Escriba o elija el dato (fechas con calendario). Con ∅ se deja en blanco a propósito.</p></div>
@@ -639,19 +635,26 @@ function noteModal(note){
     $m("#posHint").textContent=pos<tot?`Esta anotación se ubicará en el No. ${String(pos).padStart(2,"0")}, entre las que ya existen. El consecutivo se reorganiza solo.`:`Se agregará al final, con el No. ${String(pos).padStart(2,"0")}.`}
   /* constructor indicador/factor */
   function drawBld(){
-    const box=$m("#bld");if(!BLD[cur.cat]){box.hidden=true;return}
-    box.hidden=false;const b=cur.b=cur.b||{ind:"",fac:"",subs:[]};
-    $m("#b_ind").innerHTML=IND.map(x=>`<span class="chip ${b.ind===x.n?"on":""}" data-i="${esc(x.n)}">${x.n}</span>`).join("");
-    $$("[data-i]",m).forEach(c=>c.onclick=()=>{b.ind=c.dataset.i;b.fac="";b.subs=[];upd()});
+    const box=$m("#bld");if(!BLD[cur.cat]){box.hidden=true;$m("#n_t").classList.add("up");return}
+    box.hidden=false;$m("#n_t").classList.remove("up");const b=cur.b=cur.b||{ind:"",fac:"",con:""};
+    const isCf=cur.cat==="cf";if(isCf)b.ind="CULTURA FISICA";
+    const list=IND.filter(x=>isCf?x.n==="CULTURA FISICA":x.n!=="CULTURA FISICA");
+    $m("#b_indw").hidden=isCf;
+    $m("#b_ind").innerHTML=list.map(x=>`<span class="chip ${b.ind===x.n?"on":""}" data-i="${esc(x.n)}">${esc(x.n)}</span>`).join("");
+    $m("#b_desc").innerHTML=list.map(x=>`<div style="margin:4px 0;${b.ind===x.n?"color:var(--cy)":""}"><b>${esc(x.n)}</b> (${esc(x.d)})</div>`).join("");
+    $$("[data-i]",m).forEach(c=>c.onclick=()=>{b.ind=c.dataset.i;b.fac="";b.con="";upd()});
     const ind=IND.find(x=>x.n===b.ind),fw=$m("#b_facw");fw.hidden=!ind;
-    if(ind){const facs=ind.f||Object.keys(ind.sub);$m("#b_fac").innerHTML=`<option value="">Elija el factor…</option>`+facs.map(x=>`<option ${x===b.fac?"selected":""} value="${esc(x)}">${esc(x)}</option>`).join("");
-      $m("#b_fac").onchange=e=>{b.fac=e.target.value;b.subs=[];upd()}}
-    const sw=$m("#b_subw");sw.hidden=!(ind&&ind.sub&&b.fac);
-    if(!sw.hidden){$m("#b_subs").innerHTML=ind.sub[b.fac].map((t,i)=>`<label class="item" style="justify-content:flex-start"><input type="checkbox" data-s="${i}" style="width:auto" ${b.subs.includes(t)?"checked":""}><span>${esc(t)}</span></label>`).join("");
-      $$("[data-s]",m).forEach(c=>c.onchange=()=>{const t=ind.sub[b.fac][+c.dataset.s];b.subs=b.subs.filter(x=>x!==t);if(c.checked)b.subs.push(t);b.subs=ind.sub[b.fac].filter(x=>b.subs.includes(x));$m("#n_t").value=bldTitle(cur.cat,b)})}
+    if(ind){$m("#b_fac").innerHTML=`<option value="">Elija el factor…</option>`+ind.f.map(x=>`<option ${x.n===b.fac?"selected":""} value="${esc(x.n)}">${esc(x.n)}</option>`).join("");
+      $m("#b_fac").onchange=e=>{b.fac=e.target.value;b.con="";upd()}}
+    const fac=ind&&ind.f.find(x=>x.n===b.fac),cw=$m("#b_conw");cw.hidden=!fac;
+    if(fac){const own=$m("#b_own");
+      $m("#b_cons").innerHTML=fac.c.map((t,i)=>`<label class="item" style="justify-content:flex-start"><input type="radio" name="b_c" data-s="${i}" style="width:auto" ${b.con===t?"checked":""}><span>${esc(t)}</span></label>`).join("");
+      own.value=fac.c.includes(b.con)?"":(b.con||"");
+      $$("[data-s]",m).forEach(c=>c.onchange=()=>{b.con=fac.c[+c.dataset.s];own.value="";$m("#n_t").value=bldTitle(cur.cat,b)});
+      own.oninput=()=>{b.con=own.value;$$("[data-s]",m).forEach(c=>c.checked=false);$m("#n_t").value=bldTitle(cur.cat,b)}}
     $m("#n_t").value=bldTitle(cur.cat,b)}
   const upd=()=>drawBld();
-  const setNote=(c,t,x,labels)=>{cur.cat=c;cur.titulo=t;cur.texto=x;cur.labels=labels||[];cur.b={ind:"",fac:"",subs:[]};$m("#picker").hidden=true;$m("#ed").hidden=false;$m("#n_t").value=t;ta.value=x;drawBld();drawMiss();posHint()};
+  const setNote=(c,t,x,labels)=>{cur.cat=c;cur.titulo=t;cur.texto=x;cur.labels=labels||[];cur.b={ind:BLD[c]&&c==="cf"?"CULTURA FISICA":"",fac:"",con:""};$m("#picker").hidden=true;$m("#ed").hidden=false;$m("#n_t").value=t;ta.value=x;drawBld();drawMiss();posHint()};
   function drawPick(){
     const q=($m("#q").value||"").toLowerCase();let h="";
     const match=(s)=>!q||s.toLowerCase().includes(q);
@@ -689,7 +692,7 @@ function noteModal(note){
   const ch=$m("#n_ch");if(ch)ch.onclick=goCat;
   m.back=()=>{const go=()=>{if(isNew&&!$m("#ed").hidden)goCat();else m.close()};if(m.dirty)confirmBox("\u00bfSalir sin guardar? Lo que escribi\u00f3 en esta ventana se perder\u00e1.",go,"Salir sin guardar");else go()};
   $m("#n_c").onclick=m.close;
-  const collect=()=>{cur.dia=$m("#n_d").value;cur.mes=$m("#n_m").value;cur.anio=$m("#n_a").value;cur.titulo=colon($m("#n_t").value.trim().toUpperCase());cur.texto=ta.value.replace(/\s+$/,"");
+  const collect=()=>{cur.dia=$m("#n_d").value;cur.mes=$m("#n_m").value;cur.anio=$m("#n_a").value;cur.titulo=BLD[cur.cat]?$m("#n_t").value.trim():colon($m("#n_t").value.trim().toUpperCase());cur.texto=ta.value.replace(/\s+$/,"");
     cur.firm={grado:$m("#g_gr").value.trim().toUpperCase(),nombres:$m("#g_nom").value.trim().toUpperCase(),cargo:$m("#g_car").value.trim()};};
   $m("#n_s").onclick=()=>{collect();
     const dt=new Date(+cur.anio,+cur.mes-1,+cur.dia);if(dt.getMonth()!==+cur.mes-1){toast("Esa fecha no existe (revise el día y el mes)");return}
@@ -846,7 +849,7 @@ function zipStore(files){
   return new Blob([...parts,...cd,e.buffer],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
 }
 const WX=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const wr=(t,o={})=>`<w:r><w:rPr>${o.b?"<w:b/>":""}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${WX(t)}</w:t></w:r>`;
+const wr=(t,o={})=>`<w:r><w:rPr>${o.b?"<w:b/>":""}<w:sz w:val="${o.sz||24}"/><w:szCs w:val="${o.sz||24}"/></w:rPr><w:t xml:space="preserve">${WX(t)}</w:t></w:r>`;
 const wp=(runs,o={})=>`<w:p><w:pPr>${o.pb?"<w:pageBreakBefore/>":""}${o.top?'<w:pBdr><w:top w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:pBdr>':""}<w:spacing w:before="${o.bef||0}" w:after="${o.aft||0}"${o.exact?` w:line="${o.exact}" w:lineRule="exact"`:""}/>${o.ind?`<w:ind w:left="${o.ind}" w:right="${o.ind}"/>`:""}<w:jc w:val="${o.jc||"left"}"/></w:pPr>${runs}</w:p>`;
 const gap=()=>wp("",{exact:30});
 function wc(w,paras,o={}){
@@ -859,8 +862,8 @@ function wNote(r){
   paraGroups(r).forEach(p=>{const runs=runsOf(p.w).map(u=>wr(u.t,{b:u.b})).join("");
     out+=p.kind==="h"?wp(runs,{jc:"center",bef:p.pf?140:0,aft:100}):wp(runs,{jc:"both",aft:80})});
   if(r.sig){const f=r.n.firm||{};
-    out+=wp(wr(sigName(r.n),{sz:19}),{jc:"center",bef:520});
-    out+=wp(wr(f.cargo||"",{sz:19}),{jc:"center",ind:1500,aft:200})}
+    out+=wp(wr(sigName(r.n),{sz:24}),{jc:"center",bef:520});
+    out+=wp(wr(f.cargo||"",{sz:24}),{jc:"center",ind:1500,aft:200})}
   return out}
 function docxBody(f){
   const pgs=layoutFolio(f,true).pages,W=[560,560,560,6500,560,560,1470],NB={top:false,bottom:false};
@@ -873,8 +876,8 @@ function docxBody(f){
     b+=wp(wr("FORMULARIO “3”",{b:1,sz:24}),{jc:"center",aft:40});
     b+=wtbl([10770],wtr(wc(10770,wp(wr("FOLIO DE VIDA",{sz:18}),{jc:"center",bef:50})+wp(wr("(ARTICULO 33 DEL DECRETO 1799 DE 2000)",{sz:16}),{jc:"center",aft:50}))));
     b+=wp(wr("IDENTIFICACIÓN DEL EVALUADO",{b:1,sz:22}),{jc:"center",bef:100,aft:20});
-    const lab=(t,v,bold)=>wp(wr(t,{b:1,sz:14}),{})+wp(wr(v,{b:bold,sz:22}),{jc:"center"});
-    b+=wtbl([1210,2135,4970,2455],wtr(wc(1210,lab("01. GRADO",h.grado))+wc(2135,lab("02. ARMA, CUERPO Y/O ESPECIALIDAD",h.arma||""))+wc(4970,lab("03. APELLIDOS Y NOMBRES DEL EVALUADO",h.nombres,1))+wc(2455,wp(wr("04. CC.  ",{b:1,sz:14})+wr(h.cc,{sz:18}),{bef:20})+wp(wr("CÓDIGO  ",{b:1,sz:14})+wr(h.codigo,{sz:18}),{bef:60}))));
+    const lab=(t,v,bold)=>wp(wr(t,{b:1,sz:14}),{})+wp(wr(v,{b:bold,sz:24}),{jc:"center"});
+    b+=wtbl([1210,2135,4670,2755],wtr(wc(1210,lab("01. GRADO",h.grado))+wc(2135,lab("02. ARMA, CUERPO Y/O ESPECIALIDAD",h.arma||""))+wc(4670,lab("03. APELLIDOS Y NOMBRES DEL EVALUADO",h.nombres,1))+wc(2755,wp(wr("04. CC.  ",{b:1,sz:14})+wr(h.cc,{sz:24}),{bef:20})+wp(wr("CÓDIGO  ",{b:1,sz:14})+wr(h.codigo,{sz:24}),{bef:60}))));
     b+=gap();
     b+=wtbl([3345,2155,5270],wtr(wc(3345,lab("05. UNIDAD U ORGANIZACIÓN",h.unidad))+wc(2155,lab("06. AÑO",h.anio))+wc(5270,lab("07. CARGO",h.cargo))));
     b+=gap();
@@ -883,8 +886,8 @@ function docxBody(f){
     let rows=wtr(wc(1680,wp(wr("8. FECHA",{b:1,sz:15})),{span:3})+wc(6500,wp(wr("09.   ANOTACIONES Y CONCEPTOS",{b:1,sz:16}),{jc:"center",bef:140}),{vm:"r",va:"center"})+wc(2590,wp(wr("10. ENTERADO – NOTIFICADO",{b:1,sz:15}),{jc:"center"})+wp(wr("RECLAMO (SI ES DEL CASO)",{b:1,sz:15}),{jc:"center"}),{span:3}));
     rows+=wtr(["No.","DÍA","MES"].map(t=>wc(560,ctr(t,{b:1,sz:15}))).join("")+wc(6500,"",{vm:"c"})+["DÍA","MES"].map(t=>wc(560,ctr(t,{b:1,sz:15}))).join("")+wc(1470,ctr("FIRMA",{b:1,sz:15})));
     pg.rows.forEach(r=>{const e=S.opts.ent&&r.sig;
-      const c=t=>wc(560,wp(wr(t,{sz:20}),{jc:"center"}),{b:NB});
-      const en=t=>wc(560,wp(wr(t,{sz:20}),{jc:"center",aft:440}),{b:NB,va:"bottom"}); /* alineado con el nombre del evaluador */
+      const c=t=>wc(560,wp(wr(t,{sz:24}),{jc:"center"}),{b:NB});
+      const cl=wrapW(toWords((r.n.firm||{}).cargo||"",0),3360*0.985,12).length,en=t=>wc(560,wp(wr(t,{sz:24}),{jc:"center",aft:200+LH*cl+22}),{b:NB,va:"bottom"}); /* alineado con el nombre del evaluador */
       rows+=wtr(c(r.first?String(r.ni+1).padStart(2,"0"):"")+c(r.first?r.n.dia:"")+c(r.first?r.n.mes:"")+wc(6500,wNote(r),{b:NB})+en(e?r.n.dia:"")+en(e?r.n.mes:"")+wc(1470,"",{b:NB}))});
     const fill=Math.max(40,pg.A-pg.used-SAF-20*pg.rows.length);
     rows+=wtr(W.map(w=>wc(w,"",{b:{top:false}})).join(""),fill,"exact");
