@@ -117,7 +117,6 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 
 .paper p.c{text-align:center;font-weight:700;margin:10px 0 6px}
 .paper .sig{text-align:center;margin:30px 0 14px}
 .paper .sig .who{font-size:12.5px;min-height:15px}
-.paper .sig .line{width:62%;border-top:1px solid #000;margin:0 auto}
 .paper .sig .cargo{font-size:12.5px}
 .paper .ph{background:#ffe27a;font-weight:700}
 .paper .cap{font-size:9.5px;text-align:center;color:#000}
@@ -125,7 +124,6 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 
 .paper td.nb{padding:0 4px;font-size:13.333px}.paper td.tx{padding:0 4.67px}
 .paper p{margin:0 0 5.33px}.paper p.c{margin:9.33px 0 6.67px}.paper p.c.nc{margin-top:0}
 .paper .sig{margin:34.67px 0 13.33px}.paper .sig .who,.paper .sig .cargo{font-size:12.67px;line-height:14.5px;min-height:14.5px}
-.paper .sig .line{width:53%}
 .paper .ax1{text-align:center;font-weight:700;font-size:11px;margin:0}.paper .ax2{text-align:center;font-weight:700;font-size:15px;margin:0 0 4px}
 .paper .tt{font-weight:400;font-size:12px;padding:5px 0;margin-bottom:12px;line-height:1.3}.paper .tt span{font-size:11px}.paper .idt{font-size:14px}.paper .sec{font-weight:400}
 .paper .vl{min-height:20px}.paper td.en{padding-bottom:29px}
@@ -135,6 +133,7 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 
 .modal.wide{width:min(980px,100%)}
 @keyframes pop{from{opacity:0;transform:rotateX(18deg) translateY(30px) scale(.96)}to{opacity:1;transform:none}}
 .modal .card{padding:20px}
+.bkrow{margin:-4px 0 10px}.bk{opacity:.9}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .fld{display:grid;gap:4px;min-width:0}
@@ -403,7 +402,7 @@ function noteLines(n,word){
   return L}
 function chunkH(L,a,b){let h=0;for(let i=a;i<b;i++){const x=L[i];h+=LH;if(x.pf&&x.kind==="h")h+=140;if(x.pl||i===b-1)h+=x.kind==="h"?100:80}return h}
 function sigH(n){const f=n.firm||{},nm=((f.grado||"")+" "+(f.nombres||"")).trim().toUpperCase();
-  return 520+218*wrapW(toWords(nm,0),TWID,9.5).length+40+218*wrapW(toWords(f.cargo||"",0),3360*0.985,9.5).length+200}
+  return 520+218*wrapW(toWords(nm,0),TWID,9.5).length+218*wrapW(toWords(f.cargo||"",0),3360*0.985,9.5).length+200}
 function layoutFolio(f,word){
   const pages=[];const mk=()=>{const i=pages.length;return{rows:[],used:0,A:i%2===0?A_FULL:A_EVEN}};
   let cur=mk();
@@ -434,7 +433,7 @@ function noteBody(r,word){
   let out="";
   paraGroups(r).forEach(p=>{const html=runsOf(p.w).map(u=>u.b?`<b>${esc(u.t)}</b>`:ph(u.t,word)).join("");
     out+=p.kind==="h"?`<p class="c${p.pf?"":" nc"}">${html}</p>`:`<p>${html}</p>`});
-  if(r.sig){const f=r.n.firm||{};out+=`<div class="sig"><div class="who">${esc(sigName(r.n))}&nbsp;</div><div class="line"></div><div class="cargo">${esc(f.cargo||"")}&nbsp;</div></div>`}
+  if(r.sig){const f=r.n.firm||{};out+=`<div class="sig"><div class="who">${esc(sigName(r.n))}&nbsp;</div><div class="cargo">${esc(f.cargo||"")}&nbsp;</div></div>`}
   return out}
 function pageHTML(f,i,pg,total,word){
   const h=hdrFor(f,i),full=i%2===0,ent=S.opts.ent;
@@ -522,8 +521,12 @@ function tiltInit(){
 }
 
 /* ============ modales ============ */
-function modal(html,wide){const ov=document.createElement("div");ov.className="ov";ov.innerHTML=`<div class="modal ${wide?"wide":""}"><div class="card">${html}</div></div>`;
-  $("#layer").appendChild(ov);ov.addEventListener("mousedown",e=>{if(e.target===ov&&!ov.dataset.lock)close()});const close=()=>{ov.remove()};ov.close=close;return ov}
+function modal(html,wide){const ov=document.createElement("div");ov.className="ov";ov.innerHTML=`<div class="modal ${wide?"wide":""}"><div class="card"><div class="bkrow"><button class="btn sm bk" type="button">\u2190 Atr\u00e1s</button></div>${html}</div></div>`;
+  $("#layer").appendChild(ov);const close=()=>{ov.remove()};ov.close=close;ov.dirty=false;
+  ov.addEventListener("input",()=>{ov.dirty=true});
+  ov.back=()=>{if(ov.dirty)confirmBox("\u00bfSalir sin guardar? Lo que escribi\u00f3 en esta ventana se perder\u00e1.",close,"Salir sin guardar");else close()};
+  ov.querySelector(".bk").onclick=()=>ov.back();return ov}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const all=document.querySelectorAll("#layer .ov");const t=all[all.length-1];if(t&&t.back){e.preventDefault();t.back()}});
 function confirmBox(msg,ok,okLabel="Confirmar"){const m=modal(`<h3>Confirmar</h3><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="c0">Cancelar</button><button class="btn danger" id="c1">${okLabel}</button></div>`);
   $("#c0",m).onclick=m.close;$("#c1",m).onclick=()=>{m.close();ok()}}
 function fld(id,label,val,extra=""){return `<div class="fld"><label for="${id}">${label}</label><input id="${id}" value="${esc(val)}" ${extra}></div>`}
@@ -682,7 +685,9 @@ function noteModal(note){
   ta.addEventListener("input",()=>{cur.labels=cur.labels&&cur.labels.length===occ(ta.value).length?cur.labels:[];drawMiss()});
   $m("#q").oninput=drawPick;drawPick();
   if(!isNew){$m("#n_t").value=cur.titulo;ta.value=cur.texto;drawBld();if(BLD[cur.cat])$m("#n_t").value=cur.titulo;drawMiss();posHint()}
-  const ch=$m("#n_ch");if(ch)ch.onclick=()=>{drawPick();$m("#picker").hidden=false;$m("#ed").hidden=true};
+  const goCat=()=>{drawPick();$m("#picker").hidden=false;$m("#ed").hidden=true;m.dirty=false};
+  const ch=$m("#n_ch");if(ch)ch.onclick=goCat;
+  m.back=()=>{const go=()=>{if(isNew&&!$m("#ed").hidden)goCat();else m.close()};if(m.dirty)confirmBox("\u00bfSalir sin guardar? Lo que escribi\u00f3 en esta ventana se perder\u00e1.",go,"Salir sin guardar");else go()};
   $m("#n_c").onclick=m.close;
   const collect=()=>{cur.dia=$m("#n_d").value;cur.mes=$m("#n_m").value;cur.anio=$m("#n_a").value;cur.titulo=colon($m("#n_t").value.trim().toUpperCase());cur.texto=ta.value.replace(/\s+$/,"");
     cur.firm={grado:$m("#g_gr").value.trim().toUpperCase(),nombres:$m("#g_nom").value.trim().toUpperCase(),cargo:$m("#g_car").value.trim()};};
@@ -855,7 +860,7 @@ function wNote(r){
     out+=p.kind==="h"?wp(runs,{jc:"center",bef:p.pf?140:0,aft:100}):wp(runs,{jc:"both",aft:80})});
   if(r.sig){const f=r.n.firm||{};
     out+=wp(wr(sigName(r.n),{sz:19}),{jc:"center",bef:520});
-    out+=wp(wr(f.cargo||"",{sz:19}),{jc:"center",top:1,ind:1500,aft:200})}
+    out+=wp(wr(f.cargo||"",{sz:19}),{jc:"center",ind:1500,aft:200})}
   return out}
 function docxBody(f){
   const pgs=layoutFolio(f,true).pages,W=[560,560,560,6500,560,560,1470],NB={top:false,bottom:false};
